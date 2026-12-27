@@ -4,6 +4,12 @@ A local research workspace for exploring four-class brain MRI slice classifiers.
 
 **Research and education only.** An arbitrary image can receive a confident prediction. The model cannot diagnose a tumor, rule one out or establish its boundaries. Results are per image. Patient-level independence has not been verified.
 
+## Phase 6 · Higher-resolution MRI preprocessing
+
+**Phase 5 remains the strongest ensemble at 90.58% grouped validation accuracy.** All three Phase 5 models missed 141 of the same slices. The ensemble confused glioma and meningioma on 82 of them. We retrained EfficientNetV2-B0 at 320 × 320 on the GPU with limited border trimming and local contrast enhancement. On its own it recovered 23 of the 141 cases. Adding it to the ensemble recovered none of those cases and scored 90.48% across 2,919 slices.
+
+See the [error analysis and decision](docs/PHASE6.md), [comparison chart](results/phase6/comparison.png) and [validation report](results/phase6/report.json). Both reserved test sets and the dashboard remain unchanged.
+
 ## Phase 5 · Ensemble results
 
 **90.58% grouped validation accuracy** across 2,919 development slices. Equal averaging of DenseNet121, EfficientNetV2-B0 and ConvNeXt-Tiny improved on DenseNet121 + specialist by 1.85 percentage points. Tumor slices predicted as no tumor fell from 26 to 19. Adding the specialist to the ensemble reduced accuracy to 90.07%.

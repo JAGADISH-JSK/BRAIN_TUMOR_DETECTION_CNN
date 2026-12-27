@@ -1,0 +1,66 @@
+{
+  "count": 141,
+  "groups": 80,
+  "unanimous": 117,
+  "missed_by_average": 141,
+  "counts": {
+    "glioma": 62,
+    "meningioma": 45,
+    "notumor": 17,
+    "pituitary": 17
+  },
+  "matrix": [
+    [
+      0,
+      57,
+      4,
+      1
+    ],
+    [
+      25,
+      0,
+      3,
+      17
+    ],
+    [
+      4,
+      7,
+      0,
+      6
+    ],
+    [
+      5,
+      10,
+      2,
+      0
+    ]
+  ],
+  "by_origin": {
+    "Br35H": {
+      "total": 433,
+      "shared": 17
+    },
+    "Figshare": {
+      "total": 2300,
+      "shared": 91
+    },
+    "SARTAJ/untraced": {
+      "total": 186,
+      "shared": 33
+    }
+  },
+  "medians": {
+    "shared": {
+      "p995": 195.0,
+      "relative_contrast": 0.18749196774442095,
+      "foreground_fraction": 0.5276626275510204,
+      "relative_edge_strength": 0.11279258877038956
+    },
+    "other": {
+      "p995": 187.0,
+      "relative_contrast": 0.17993182553533857,
+      "foreground_fraction": 0.5190828284438775,
+      "relative_edge_strength": 0.12073992937803268
+    }
+  }
+}

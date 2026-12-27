@@ -26,25 +26,25 @@ def normalize(rgb):
     return tf.clip_by_value(gray / tf.maximum(high, 1.), 0., 1.)
 
 
-def transform(gray, seed):
+def transform(gray, seed, size=IMG_SIZE):
     """Seeded simulated acquisition changes. Geometry is shared across channels."""
     n = tf.shape(gray)[0]
     draws = tf.random.stateless_uniform([10, n], seed)
     a = (draws[0] - .5) * .40
     scale = .87 + .28 * draws[1]
     c, s = tf.cos(a) * scale, tf.sin(a) * scale
-    mid = (IMG_SIZE - 1) / 2.
+    mid = (size - 1) / 2.
     dx = mid * (1. - c + s) + (draws[2] - .5) * 14.
     dy = mid * (1. - c - s) + (draws[3] - .5) * 14.
     z = tf.zeros_like(c)
     matrix = tf.stack([c, -s, dx, s, c, dy, z, z], axis=1)
     x = tf.raw_ops.ImageProjectiveTransformV3(
-        images=gray, transforms=matrix, output_shape=[IMG_SIZE, IMG_SIZE],
+        images=gray, transforms=matrix, output_shape=[size, size],
         interpolation="BILINEAR", fill_mode="CONSTANT", fill_value=0.)
     flip, gamma, gain, blur, noise, offset = [d[:, None, None, None] for d in tf.unstack(draws[4:])]
     x = tf.where(flip < .5, tf.reverse(x, [2]), x)
     x = tf.pow(tf.maximum(x, 0.), .62 + gamma * .92) * (.76 + .43 * gain)
-    low = tf.image.resize(tf.image.resize(x, [112, 112]), [IMG_SIZE, IMG_SIZE])
+    low = tf.image.resize(tf.image.resize(x, [size//2, size//2]), [size, size])
     x = x + blur ** 2 * (low - x)
     x += tf.random.stateless_normal(tf.shape(x), seed + [0, 1000]) * (.027 * noise)
     return tf.clip_by_value(x + (offset - .5) * .045, 0., 1.)

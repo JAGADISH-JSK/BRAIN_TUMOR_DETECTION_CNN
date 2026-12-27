@@ -49,7 +49,7 @@ def split_backbone(base, name, cut_name):
     # Explicit inference mode freezes BN statistics and stochastic depth, not gradients.
     features = keras.Input(shape=prefix.output_shape[1:], dtype="float16")
     tune = keras.Model(features, head(tail(features, training=False)), name="tune")
-    image = keras.Input(shape=(IMG_SIZE, IMG_SIZE, 3))
+    image = keras.Input(shape=base.input_shape[1:])
     full = keras.Model(image, head(base(image, training=False)), name=name + "_mri")
     return prefix, tail, head, tune, full
 

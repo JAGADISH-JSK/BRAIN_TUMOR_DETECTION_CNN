@@ -1,0 +1,30 @@
+{
+  "model": "efficientnet_v2_b0",
+  "cut": "block6f_add",
+  "size": 320,
+  "seed": 142,
+  "views": 4,
+  "head_epochs": 10,
+  "head_batch": 128,
+  "head_lr": 0.003,
+  "fine_epochs": 5,
+  "fine_batch": 48,
+  "fine_lr": 7e-05,
+  "labels": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+  ],
+  "primary": "equal_four",
+  "folds": 5,
+  "inputs": {
+    "manifest": "163246efc56c58edd9a30b52e23c413dac3ab9bb744a3c626b45b67e64e408dd",
+    "sha256": "16e46cc5f109bc9fda9db47f512bd9a03fd078624182aca5667dc74c3edceac0",
+    "count": 2919,
+    "size": 320,
+    "trimmed": 2231,
+    "median_trim": 0.11336735048075253,
+    "opencv": "5.0.0"
+  }
+}
