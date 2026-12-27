@@ -1,0 +1,7 @@
+TensorFlow 2.21.0 {'compute_capability': (8, 6), 'device_name': 'NVIDIA GeForce RTX 2050'}
+Matrix check passed on /job:localhost/replica:0/task:0/device:GPU:0
+Train-only class weights {0: 0.5972222222222222, 1: 1.1973365617433414, 2: 1.6706081081081081, 3: 1.1213151927437641}
+{"backbone": "efficientnet_b0", "weights": "imagenet", "batch": 4, "shape": [4, 4], "device": "/job:localhost/replica:0/task:0/device:GPU:0", "peak_MiB": 624}
+{"backbone": "densenet121", "weights": "imagenet", "batch": 4, "shape": [4, 4], "device": "/job:localhost/replica:0/task:0/device:GPU:0", "peak_MiB": 1058}
+{"backbone": "efficientnet_v2_b0", "weights": "imagenet", "batch": 4, "shape": [4, 4], "device": "/job:localhost/replica:0/task:0/device:GPU:0", "peak_MiB": 1058}
+PASS. No optimizer steps or checkpoint writes.

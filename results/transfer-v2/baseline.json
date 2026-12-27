@@ -1,0 +1,124 @@
+{
+  "train": {
+    "512_square": {
+      "glioma": {
+        "count": 828
+      },
+      "meningioma": {
+        "count": 390
+      },
+      "notumor": {
+        "count": 0
+      },
+      "pituitary": {
+        "count": 416
+      }
+    },
+    "other": {
+      "glioma": {
+        "count": 0
+      },
+      "meningioma": {
+        "count": 23
+      },
+      "notumor": {
+        "count": 296
+      },
+      "pituitary": {
+        "count": 25
+      }
+    }
+  },
+  "validation": {
+    "512_square": {
+      "glioma": {
+        "count": 166,
+        "correct": 163,
+        "predicted_no_tumor": 0
+      },
+      "meningioma": {
+        "count": 80,
+        "correct": 72,
+        "predicted_no_tumor": 0
+      },
+      "notumor": {
+        "count": 1,
+        "correct": 1,
+        "predicted_no_tumor": 1
+      },
+      "pituitary": {
+        "count": 83,
+        "correct": 83,
+        "predicted_no_tumor": 0
+      }
+    },
+    "other": {
+      "glioma": {
+        "count": 0,
+        "correct": 0,
+        "predicted_no_tumor": 0
+      },
+      "meningioma": {
+        "count": 3,
+        "correct": 2,
+        "predicted_no_tumor": 1
+      },
+      "notumor": {
+        "count": 58,
+        "correct": 55,
+        "predicted_no_tumor": 55
+      },
+      "pituitary": {
+        "count": 5,
+        "correct": 4,
+        "predicted_no_tumor": 1
+      }
+    }
+  },
+  "test": {
+    "512_square": {
+      "glioma": {
+        "count": 297,
+        "correct": 274,
+        "predicted_no_tumor": 0
+      },
+      "meningioma": {
+        "count": 178,
+        "correct": 151,
+        "predicted_no_tumor": 1
+      },
+      "notumor": {
+        "count": 2,
+        "correct": 2,
+        "predicted_no_tumor": 2
+      },
+      "pituitary": {
+        "count": 362,
+        "correct": 354,
+        "predicted_no_tumor": 1
+      }
+    },
+    "other": {
+      "glioma": {
+        "count": 62,
+        "correct": 14,
+        "predicted_no_tumor": 32
+      },
+      "meningioma": {
+        "count": 104,
+        "correct": 34,
+        "predicted_no_tumor": 41
+      },
+      "notumor": {
+        "count": 174,
+        "correct": 169,
+        "predicted_no_tumor": 169
+      },
+      "pituitary": {
+        "count": 8,
+        "correct": 8,
+        "predicted_no_tumor": 0
+      }
+    }
+  }
+}

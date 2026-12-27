@@ -1,0 +1,148 @@
+{
+  "reference_sha256": "882817250048c78ef7a759cf23e540d7b581f2327b16663c9d3db12f5d2ffdb4",
+  "cutoff": 0.995,
+  "patient_ids_verified": false,
+  "sources": {
+    "br": {
+      "doi": "10.17632/8kdbnj3gjb.1",
+      "sha256": "0d4f815683003eef49f19e2c1326630d930d7178f55a84e4a365ed0f7b8ec2ce",
+      "images": 4745,
+      "counts": {
+        "glioma": 1475,
+        "meningioma": 1338,
+        "notumor": 1174,
+        "pituitary": 758
+      },
+      "checks": {
+        "exact_file_match": 0,
+        "exact_gray_match": 0,
+        "kaggle_group_match": 0,
+        "matches_other_candidate": 0,
+        "within_source_split_overlap": 0
+      },
+      "status": {
+        "candidate": 3829,
+        "duplicate": 916
+      },
+      "potential_by_split": {
+        "test": {
+          "glioma": 213,
+          "meningioma": 246,
+          "notumor": 234,
+          "pituitary": 144
+        },
+        "train": {
+          "glioma": 572,
+          "meningioma": 997,
+          "notumor": 895,
+          "pituitary": 528
+        }
+      }
+    },
+    "bd": {
+      "doi": "10.17632/zwr4ntf94j.9",
+      "sha256": "0d8fdb6a88b2c65019c11abfd20e0693ffb7b2296955598202303840b9be0c24",
+      "images": 5941,
+      "counts": {
+        "glioma": 2191,
+        "meningioma": 1478,
+        "notumor": 787,
+        "pituitary": 1485
+      },
+      "checks": {
+        "exact_file_match": 3315,
+        "exact_gray_match": 3322,
+        "kaggle_group_match": 4485,
+        "matches_other_candidate": 1454,
+        "within_source_split_overlap": 1240
+      },
+      "status": {
+        "kaggle_overlap": 4485,
+        "candidate": 1448,
+        "duplicate": 4,
+        "split_overlap": 4
+      },
+      "potential_by_split": {
+        "test": {
+          "glioma": 94,
+          "meningioma": 50,
+          "notumor": 35,
+          "pituitary": 60
+        },
+        "train": {
+          "glioma": 437,
+          "meningioma": 203,
+          "notumor": 133,
+          "pituitary": 223
+        },
+        "validation": {
+          "glioma": 99,
+          "meningioma": 47,
+          "notumor": 33,
+          "pituitary": 34
+        }
+      }
+    },
+    "multi": {
+      "doi": "10.17632/82mtzd8x72.3",
+      "sha256": "3179d61169ed3e23717bfe78838a7feaeb6fb8e259546fbb45cf297feee98106",
+      "images": 1137,
+      "counts": {
+        "glioma": 295,
+        "notumor": 291,
+        "meningioma": 277,
+        "pituitary": 274
+      },
+      "checks": {
+        "exact_file_match": 0,
+        "exact_gray_match": 0,
+        "kaggle_group_match": 737,
+        "matches_other_candidate": 725,
+        "within_source_split_overlap": 0
+      },
+      "status": {
+        "kaggle_overlap": 737,
+        "candidate": 395,
+        "duplicate": 5
+      },
+      "potential_by_split": {
+        "unsplit": {
+          "glioma": 56,
+          "notumor": 234,
+          "meningioma": 99,
+          "pituitary": 6
+        }
+      }
+    },
+    "pm": {
+      "doi": "10.17632/m7w55sw88b.2",
+      "sha256": "3ccb020bb1f79052c261950d3628b6d3228bf76df2f394038c2d8753ef4583c9",
+      "images": 1505,
+      "counts": {
+        "glioma": 373,
+        "meningioma": 363,
+        "notumor": 396,
+        "pituitary": 373
+      },
+      "checks": {
+        "exact_file_match": 0,
+        "exact_gray_match": 2,
+        "kaggle_group_match": 844,
+        "matches_other_candidate": 781,
+        "within_source_split_overlap": 0
+      },
+      "status": {
+        "kaggle_overlap": 844,
+        "candidate": 589,
+        "duplicate": 72
+      },
+      "potential_by_split": {
+        "unsplit": {
+          "glioma": 164,
+          "meningioma": 319,
+          "notumor": 106
+        }
+      }
+    }
+  }
+}

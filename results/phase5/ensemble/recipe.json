@@ -1,0 +1,30 @@
+{
+  "seed": 142,
+  "views": 4,
+  "head_epochs": 10,
+  "head_lr": 0.003,
+  "head_batch": 128,
+  "fine_epochs": 6,
+  "fine_batch": 48,
+  "models": {
+    "efficientnet_v2_b0": {
+      "cut": "block6a_project_bn",
+      "lr": 7e-05
+    },
+    "convnext_tiny": {
+      "cut": "convnext_tiny_downsampling_block_2",
+      "lr": 2e-05
+    }
+  },
+  "classes": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+  ],
+  "folds": 5,
+  "vote": "mean_softmax",
+  "primary": "three_backbones",
+  "specialist_weight": 0.4,
+  "manifest": "163246efc56c58edd9a30b52e23c413dac3ab9bb744a3c626b45b67e64e408dd"
+}

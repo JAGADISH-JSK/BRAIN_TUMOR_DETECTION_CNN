@@ -21,3 +21,6 @@ frontend/dist/
 backup/
 
 data_small/
+
+# Local MRI manifests and packed inputs
+/prepared/

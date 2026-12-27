@@ -1,7 +1,7 @@
 import io
 
 import numpy as np
-from PIL import Image, UnidentifiedImageError
+from PIL import Image, ImageOps
 
 from backend.config import IMG_SIZE
 
@@ -11,11 +11,17 @@ class BadImageError(ValueError):
 
 
 def load_image(file_bytes: bytes):
-    """Return (batch [1, H, W, 3] float32 in 0-255, rgb_uint8 [H, W, 3] for the overlay)."""
+    """Decode one supported slice and use identical resizing for training and serving."""
     try:
-        img = Image.open(io.BytesIO(file_bytes)).convert("RGB")
-    except (UnidentifiedImageError, OSError) as exc:
-        raise BadImageError("The file is not a valid image. Upload a JPG or PNG MRI slice.") from exc
-    img = img.resize((IMG_SIZE, IMG_SIZE))
-    rgb = np.array(img, dtype=np.uint8)
+        with Image.open(io.BytesIO(file_bytes), formats=["JPEG", "PNG"]) as image:
+            if image.width * image.height > 16_000_000 or min(image.size) < 32:
+                raise BadImageError("Use an image at least 32 px per side and up to 16 megapixels.")
+            if getattr(image, "is_animated", False):
+                raise BadImageError("Choose a single slice, not an animation.")
+            image = ImageOps.exif_transpose(image).convert("RGB")
+            rgb = np.asarray(image.resize((IMG_SIZE, IMG_SIZE)), dtype=np.uint8)
+    except (OSError, Image.DecompressionBombError, SyntaxError) as exc:
+        raise BadImageError("Cannot read this image. Choose a valid JPEG or PNG.") from exc
+    if rgb.max() == rgb.min():
+        raise BadImageError("The image is blank. Choose a brain MRI slice.")
     return rgb[None].astype("float32"), rgb

@@ -1,0 +1,110 @@
+{
+  "study": "10.5281/zenodo.25648842",
+  "matched_files": 7200,
+  "prior_overlap": {
+    "patient": {
+      "validation": {
+        "total": 396,
+        "unknown": 66,
+        "shared_ids": 154,
+        "slices_matching_training": 330
+      },
+      "calibration": {
+        "total": 263,
+        "unknown": 47,
+        "shared_ids": 131,
+        "slices_matching_training": 215
+      },
+      "test": {
+        "total": 1187,
+        "unknown": 345,
+        "shared_ids": 204,
+        "slices_matching_training": 837
+      }
+    },
+    "dup_group": {
+      "validation": {
+        "total": 396,
+        "unknown": 0,
+        "shared_ids": 92,
+        "slices_matching_training": 116
+      },
+      "calibration": {
+        "total": 263,
+        "unknown": 0,
+        "shared_ids": 66,
+        "slices_matching_training": 74
+      },
+      "test": {
+        "total": 1187,
+        "unknown": 0,
+        "shared_ids": 220,
+        "slices_matching_training": 364
+      }
+    },
+    "study_group": {
+      "validation": {
+        "total": 396,
+        "unknown": 0,
+        "shared_ids": 162,
+        "slices_matching_training": 351
+      },
+      "calibration": {
+        "total": 263,
+        "unknown": 0,
+        "shared_ids": 136,
+        "slices_matching_training": 230
+      },
+      "test": {
+        "total": 1187,
+        "unknown": 0,
+        "shared_ids": 249,
+        "slices_matching_training": 962
+      }
+    }
+  },
+  "patient_coverage": 4996,
+  "kaggle_development": 2919,
+  "components": 594,
+  "folds": [
+    {
+      "meningioma": 130,
+      "glioma": 228,
+      "pituitary": 140,
+      "notumor": 86
+    },
+    {
+      "glioma": 227,
+      "pituitary": 140,
+      "meningioma": 130,
+      "notumor": 87
+    },
+    {
+      "meningioma": 130,
+      "glioma": 228,
+      "notumor": 86,
+      "pituitary": 140
+    },
+    {
+      "notumor": 87,
+      "glioma": 227,
+      "pituitary": 140,
+      "meningioma": 130
+    },
+    {
+      "glioma": 227,
+      "pituitary": 139,
+      "notumor": 87,
+      "meningioma": 130
+    }
+  ],
+  "external_train": {
+    "glioma": 572,
+    "meningioma": 997,
+    "notumor": 895,
+    "pituitary": 528
+  },
+  "external_test_reserved": 837,
+  "manifest": "163246efc56c58edd9a30b52e23c413dac3ab9bb744a3c626b45b67e64e408dd",
+  "data": "4885a484fb738b72ca1985190b526b42b51768df3c6169820d3047bd15a83421"
+}

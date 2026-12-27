@@ -1,0 +1,102 @@
+{
+  "backbone": "densenet121",
+  "classes": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+  ],
+  "temperature": 2.1774847068884844,
+  "threshold": 0.3790873794407987,
+  "checkpoint_sha256": "2125571b87ec67b103527997e762fb4c8802492bcc43beebf7f7e2e201b3ab56",
+  "preprocessing": "densenet",
+  "resize": "training.prepare.decode",
+  "output": "logits",
+  "splits": {
+    "train": 1978,
+    "validation": 396,
+    "calibration": 263,
+    "test": 1187
+  },
+  "manifest": "0a146b2d779b66247569da42fd1c9f0256bdbdfa705bbcd4fd60131da026a989",
+  "validation": {
+    "efficientnet_b0": {
+      "macro_f1": 0.9335034783449891,
+      "accuracy": 0.9419191919191919,
+      "glioma_recall": 0.963855421686747
+    },
+    "densenet121": {
+      "macro_f1": 0.9542061403699645,
+      "accuracy": 0.9595959595959596,
+      "glioma_recall": 0.9819277108433735
+    },
+    "efficientnet_v2_b0": {
+      "macro_f1": 0.940395983720187,
+      "accuracy": 0.946969696969697,
+      "glioma_recall": 0.9759036144578314
+    }
+  },
+  "calibration_nll_before": 0.18207746744155884,
+  "calibration_nll_after": 0.13003584742546082,
+  "test": {
+    "count": 1187,
+    "accuracy": 0.8475147430497051,
+    "macro_f1": 0.8335857549965027,
+    "per_class": {
+      "glioma": {
+        "precision": 0.9260450160771704,
+        "recall": 0.8022284122562674,
+        "f1-score": 0.8597014925373134,
+        "support": 359.0
+      },
+      "meningioma": {
+        "precision": 0.8258928571428571,
+        "recall": 0.6560283687943262,
+        "f1-score": 0.7312252964426877,
+        "support": 282.0
+      },
+      "notumor": {
+        "precision": 0.6951219512195121,
+        "recall": 0.9715909090909091,
+        "f1-score": 0.8104265402843602,
+        "support": 176.0
+      },
+      "pituitary": {
+        "precision": 0.8916256157635468,
+        "recall": 0.9783783783783784,
+        "f1-score": 0.9329896907216495,
+        "support": 370.0
+      }
+    },
+    "matrix": [
+      [
+        288,
+        29,
+        32,
+        10
+      ],
+      [
+        21,
+        185,
+        42,
+        34
+      ],
+      [
+        1,
+        4,
+        171,
+        0
+      ],
+      [
+        1,
+        6,
+        1,
+        362
+      ]
+    ],
+    "coverage": 0.8550968828980623,
+    "unflagged_accuracy": 0.9113300492610837
+  },
+  "test_nll": 0.6308926939964294,
+  "patient_independence_verified": false
+}

@@ -1,0 +1,39 @@
+{
+  "backbone": "densenet121",
+  "classes": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+  ],
+  "seed": 42,
+  "frozen_through": "pool4_pool",
+  "batch": 16,
+  "views": 4,
+  "best": {
+    "stage": "fine",
+    "epoch": 6,
+    "loss": 0.005564277060329914,
+    "train_accuracy": 0.9987360835075378,
+    "macro_f1": 0.9386625374729625,
+    "accuracy": 0.946969696969697,
+    "glioma_recall": 0.9939759036144579,
+    "stress_f1": 0.9217746389962913,
+    "selection_f1": 0.9302185882346269,
+    "seconds": 20.61
+  },
+  "validation_single": {
+    "macro_f1": 0.9386625374729625,
+    "accuracy": 0.946969696969697,
+    "glioma_recall": 0.9939759036144579
+  },
+  "validation": {
+    "macro_f1": 0.9359589425294553,
+    "accuracy": 0.946969696969697,
+    "glioma_recall": 0.9939759036144579
+  },
+  "checkpoint_sha256": "da5991a6cdfe799ad72beeda5e8fa8a5ce561f58f7d2783e55ed7ebe76d56457",
+  "manifest": "0a146b2d779b66247569da42fd1c9f0256bdbdfa705bbcd4fd60131da026a989",
+  "preprocessing": "grayscale_p995_densenet",
+  "inference": "mean_logits_horizontal_flip"
+}

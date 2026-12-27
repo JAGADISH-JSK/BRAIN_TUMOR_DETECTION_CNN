@@ -1,0 +1,130 @@
+{
+  "local_files": 7013,
+  "kaggle_files": 7200,
+  "by_folder": {
+    "Testing/glioma": {
+      "local": 386,
+      "kaggle": 400
+    },
+    "Testing/meningioma": {
+      "local": 398,
+      "kaggle": 400
+    },
+    "Testing/notumor": {
+      "local": 400,
+      "kaggle": 400
+    },
+    "Testing/pituitary": {
+      "local": 400,
+      "kaggle": 400
+    },
+    "Training/glioma": {
+      "local": 1400,
+      "kaggle": 1400
+    },
+    "Training/meningioma": {
+      "local": 1386,
+      "kaggle": 1400
+    },
+    "Training/notumor": {
+      "local": 1281,
+      "kaggle": 1400
+    },
+    "Training/pituitary": {
+      "local": 1362,
+      "kaggle": 1400
+    }
+  },
+  "local_unique_bytes": 7013,
+  "kaggle_unique_bytes": 7013,
+  "same_path_and_bytes": 7013,
+  "shared_unique_hashes": 7013,
+  "local_only_hashes": 0,
+  "kaggle_only_hashes": 0,
+  "extra_exact_copies": 187,
+  "repeated_hashes": 153,
+  "cross_folder_hashes": 0,
+  "cross_label_hashes": 0,
+  "extras_matching_local_class_and_split": 187,
+  "source": "https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset/versions/2",
+  "author": "Masoud Nickparvar",
+  "license": "Attribution 4.0 International (CC BY 4.0)",
+  "version": 2,
+  "published": "2026-02-13T19:25:36.413Z",
+  "archive_sha256": "882817250048c78ef7a759cf23e540d7b581f2327b16663c9d3db12f5d2ffdb4",
+  "prepared": {
+    "seed": 42,
+    "classes": [
+      "glioma",
+      "meningioma",
+      "notumor",
+      "pituitary"
+    ],
+    "size": 224,
+    "cutoff": 0.995,
+    "images": 7200,
+    "groups": 4023,
+    "invalid": 0,
+    "train_images_matching_test": 1423,
+    "counts": {
+      "train": {
+        "glioma": 828,
+        "meningioma": 413,
+        "notumor": 296,
+        "pituitary": 441
+      },
+      "validation": {
+        "glioma": 166,
+        "meningioma": 83,
+        "notumor": 59,
+        "pituitary": 88
+      },
+      "calibration": {
+        "glioma": 110,
+        "meningioma": 55,
+        "notumor": 39,
+        "pituitary": 59
+      },
+      "test": {
+        "glioma": 359,
+        "meningioma": 282,
+        "notumor": 176,
+        "pituitary": 370
+      }
+    },
+    "totals": {
+      "train": 1978,
+      "validation": 396,
+      "calibration": 263,
+      "test": 1187
+    },
+    "pre_augmented": 211,
+    "conflicts": 8,
+    "excluded": {
+      "duplicate_or_similar": 1719,
+      "matches_test": 1419,
+      "pre_augmented": 209,
+      "conflicting_labels": 29
+    },
+    "patient_ids_available": false,
+    "record_bytes": 150529,
+    "checksums": {
+      "calibration.bin": "48a4139f321f3ddc25609ebc0d58dd54477271b894a3d8dab8ca654fc1540278",
+      "calibration.csv": "4e2ceb3e2a63d65f0feb265cc7f18b8523da236c2deff48c0d40fee3634a7cfd",
+      "excluded.csv": "0a2bdaa01239cd397496d0688261103e0c9846ad648290e830d7ee7f426ad5d8",
+      "manifest.csv": "0a146b2d779b66247569da42fd1c9f0256bdbdfa705bbcd4fd60131da026a989",
+      "test.bin": "d659e7b0b47720f884710ac02e47925d2138d08c6f41fecbcfa19ac0dde24657",
+      "test.csv": "b1f13f4a2c5ee22365da8838423a8a096e79ec4862999392018b08cb18a2bd64",
+      "train.bin": "e8a50024d63195744eee616de3f19f843d1cd6b2e196310b484bbf600521bb00",
+      "train.csv": "113815a3725815a50b428584f8a51896533c0c7588c8c361d02075d189e97a5d",
+      "validation.bin": "7e29cf749374f6d126a1dbcd61304f9940c2f08b562e738744a6f161657eacae",
+      "validation.csv": "bce22fcf99380fd00ad79cd8f10cb744175e76e5acc3fb50fc8d8f1bcf1aba11"
+    }
+  },
+  "identical_packed_splits": {
+    "train": true,
+    "validation": true,
+    "calibration": true,
+    "test": true
+  }
+}

@@ -1,0 +1,513 @@
+{
+  "classes": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+  ],
+  "manifest": "163246efc56c58edd9a30b52e23c413dac3ab9bb744a3c626b45b67e64e408dd",
+  "folds": 5,
+  "groups": 594,
+  "test_scored": false,
+  "patient_ids_complete": false,
+  "reference": "dense_specialist",
+  "primary": "three_backbones",
+  "models": {
+    "densenet121": {
+      "count": 2919,
+      "correct": 2575,
+      "accuracy": 0.882151421719767,
+      "macro_f1": 0.8840601035061489,
+      "false_no_tumor": 26,
+      "matrix": [
+        [
+          1001,
+          120,
+          10,
+          6
+        ],
+        [
+          79,
+          529,
+          12,
+          30
+        ],
+        [
+          11,
+          16,
+          397,
+          9
+        ],
+        [
+          13,
+          34,
+          4,
+          648
+        ]
+      ],
+      "recall": {
+        "glioma": 0.8803869832893579,
+        "meningioma": 0.8138461538461539,
+        "notumor": 0.9168591224018475,
+        "pituitary": 0.927038626609442
+      },
+      "glioma_meningioma_swaps": 199,
+      "fold_accuracy": [
+        0.863013698630137,
+        0.8647260273972602,
+        0.8767123287671232,
+        0.8938356164383562,
+        0.9125214408233276
+      ],
+      "sources": {
+        "Br35H": {
+          "count": 433,
+          "correct": 397
+        },
+        "Figshare": {
+          "count": 2300,
+          "correct": 2059
+        },
+        "SARTAJ/untraced": {
+          "count": 186,
+          "correct": 119
+        }
+      },
+      "vs_dense_specialist": {
+        "corrected": 5,
+        "regressed": 20,
+        "accuracy_change_pp": -0.513874614594039,
+        "grouped_bootstrap_95_pp": [
+          -0.8780514577922949,
+          -0.19498090804372814
+        ]
+      }
+    },
+    "efficientnet_v2_b0": {
+      "count": 2919,
+      "correct": 2598,
+      "accuracy": 0.8900308324768756,
+      "macro_f1": 0.891670091751936,
+      "false_no_tumor": 22,
+      "matrix": [
+        [
+          1005,
+          119,
+          8,
+          5
+        ],
+        [
+          60,
+          543,
+          11,
+          36
+        ],
+        [
+          13,
+          14,
+          396,
+          10
+        ],
+        [
+          17,
+          25,
+          3,
+          654
+        ]
+      ],
+      "recall": {
+        "glioma": 0.8839050131926122,
+        "meningioma": 0.8353846153846154,
+        "notumor": 0.9145496535796767,
+        "pituitary": 0.9356223175965666
+      },
+      "glioma_meningioma_swaps": 179,
+      "fold_accuracy": [
+        0.851027397260274,
+        0.8784246575342466,
+        0.8852739726027398,
+        0.9092465753424658,
+        0.9262435677530018
+      ],
+      "sources": {
+        "Br35H": {
+          "count": 433,
+          "correct": 396
+        },
+        "Figshare": {
+          "count": 2300,
+          "correct": 2083
+        },
+        "SARTAJ/untraced": {
+          "count": 186,
+          "correct": 119
+        }
+      },
+      "vs_dense_specialist": {
+        "corrected": 126,
+        "regressed": 118,
+        "accuracy_change_pp": 0.2740664611168208,
+        "grouped_bootstrap_95_pp": [
+          -1.1594937615539227,
+          1.8424018265375146
+        ]
+      }
+    },
+    "convnext_tiny": {
+      "count": 2919,
+      "correct": 2566,
+      "accuracy": 0.8790681740322028,
+      "macro_f1": 0.8815147928459226,
+      "false_no_tumor": 26,
+      "matrix": [
+        [
+          988,
+          136,
+          8,
+          5
+        ],
+        [
+          85,
+          517,
+          14,
+          34
+        ],
+        [
+          11,
+          15,
+          398,
+          9
+        ],
+        [
+          7,
+          25,
+          4,
+          663
+        ]
+      ],
+      "recall": {
+        "glioma": 0.8689533861037819,
+        "meningioma": 0.7953846153846154,
+        "notumor": 0.9191685912240185,
+        "pituitary": 0.9484978540772532
+      },
+      "glioma_meningioma_swaps": 221,
+      "fold_accuracy": [
+        0.851027397260274,
+        0.8852739726027398,
+        0.9041095890410958,
+        0.8647260273972602,
+        0.8902229845626072
+      ],
+      "sources": {
+        "Br35H": {
+          "count": 433,
+          "correct": 398
+        },
+        "Figshare": {
+          "count": 2300,
+          "correct": 2049
+        },
+        "SARTAJ/untraced": {
+          "count": 186,
+          "correct": 119
+        }
+      },
+      "vs_dense_specialist": {
+        "corrected": 135,
+        "regressed": 159,
+        "accuracy_change_pp": -0.8221993833504625,
+        "grouped_bootstrap_95_pp": [
+          -2.5487444972582476,
+          0.980049298172918
+        ]
+      }
+    },
+    "dense_specialist": {
+      "count": 2919,
+      "correct": 2590,
+      "accuracy": 0.8872901678657075,
+      "macro_f1": 0.8888623635462595,
+      "false_no_tumor": 26,
+      "matrix": [
+        [
+          1001,
+          120,
+          10,
+          6
+        ],
+        [
+          64,
+          544,
+          12,
+          30
+        ],
+        [
+          10,
+          17,
+          397,
+          9
+        ],
+        [
+          13,
+          34,
+          4,
+          648
+        ]
+      ],
+      "recall": {
+        "glioma": 0.8803869832893579,
+        "meningioma": 0.8369230769230769,
+        "notumor": 0.9168591224018475,
+        "pituitary": 0.927038626609442
+      },
+      "glioma_meningioma_swaps": 184,
+      "fold_accuracy": [
+        0.8767123287671232,
+        0.8681506849315068,
+        0.8801369863013698,
+        0.8972602739726028,
+        0.9142367066895368
+      ],
+      "sources": {
+        "Br35H": {
+          "count": 433,
+          "correct": 397
+        },
+        "Figshare": {
+          "count": 2300,
+          "correct": 2073
+        },
+        "SARTAJ/untraced": {
+          "count": 186,
+          "correct": 120
+        }
+      }
+    },
+    "two_new": {
+      "count": 2919,
+      "correct": 2630,
+      "accuracy": 0.9009934909215485,
+      "macro_f1": 0.9026261283032958,
+      "false_no_tumor": 20,
+      "matrix": [
+        [
+          1017,
+          112,
+          6,
+          2
+        ],
+        [
+          58,
+          547,
+          11,
+          34
+        ],
+        [
+          9,
+          12,
+          403,
+          9
+        ],
+        [
+          14,
+          19,
+          3,
+          663
+        ]
+      ],
+      "recall": {
+        "glioma": 0.8944591029023746,
+        "meningioma": 0.8415384615384616,
+        "notumor": 0.930715935334873,
+        "pituitary": 0.9484978540772532
+      },
+      "glioma_meningioma_swaps": 170,
+      "fold_accuracy": [
+        0.8664383561643836,
+        0.8955479452054794,
+        0.9041095890410958,
+        0.910958904109589,
+        0.9279588336192109
+      ],
+      "sources": {
+        "Br35H": {
+          "count": 433,
+          "correct": 403
+        },
+        "Figshare": {
+          "count": 2300,
+          "correct": 2102
+        },
+        "SARTAJ/untraced": {
+          "count": 186,
+          "correct": 125
+        }
+      },
+      "vs_dense_specialist": {
+        "corrected": 126,
+        "regressed": 86,
+        "accuracy_change_pp": 1.3703323055841041,
+        "grouped_bootstrap_95_pp": [
+          0.0,
+          2.918554111350113
+        ]
+      }
+    },
+    "three_backbones": {
+      "count": 2919,
+      "correct": 2644,
+      "accuracy": 0.9057896539910928,
+      "macro_f1": 0.907964428710032,
+      "false_no_tumor": 19,
+      "matrix": [
+        [
+          1019,
+          109,
+          6,
+          3
+        ],
+        [
+          54,
+          560,
+          10,
+          26
+        ],
+        [
+          8,
+          13,
+          405,
+          7
+        ],
+        [
+          15,
+          21,
+          3,
+          660
+        ]
+      ],
+      "recall": {
+        "glioma": 0.8962181178540017,
+        "meningioma": 0.8615384615384616,
+        "notumor": 0.9353348729792148,
+        "pituitary": 0.944206008583691
+      },
+      "glioma_meningioma_swaps": 163,
+      "fold_accuracy": [
+        0.8732876712328768,
+        0.9023972602739726,
+        0.916095890410959,
+        0.910958904109589,
+        0.9262435677530018
+      ],
+      "sources": {
+        "Br35H": {
+          "count": 433,
+          "correct": 405
+        },
+        "Figshare": {
+          "count": 2300,
+          "correct": 2109
+        },
+        "SARTAJ/untraced": {
+          "count": 186,
+          "correct": 130
+        }
+      },
+      "vs_dense_specialist": {
+        "corrected": 92,
+        "regressed": 38,
+        "accuracy_change_pp": 1.8499486125385407,
+        "grouped_bootstrap_95_pp": [
+          0.7510610639852516,
+          3.0609534618118093
+        ]
+      }
+    },
+    "three_with_specialist": {
+      "count": 2919,
+      "correct": 2629,
+      "accuracy": 0.9006509078451524,
+      "macro_f1": 0.9037186867526993,
+      "false_no_tumor": 19,
+      "matrix": [
+        [
+          1006,
+          122,
+          6,
+          3
+        ],
+        [
+          56,
+          558,
+          10,
+          26
+        ],
+        [
+          9,
+          12,
+          405,
+          7
+        ],
+        [
+          13,
+          23,
+          3,
+          660
+        ]
+      ],
+      "recall": {
+        "glioma": 0.8847845206684257,
+        "meningioma": 0.8584615384615385,
+        "notumor": 0.9353348729792148,
+        "pituitary": 0.944206008583691
+      },
+      "glioma_meningioma_swaps": 178,
+      "fold_accuracy": [
+        0.8698630136986302,
+        0.8904109589041096,
+        0.910958904109589,
+        0.9041095890410958,
+        0.9279588336192109
+      ],
+      "sources": {
+        "Br35H": {
+          "count": 433,
+          "correct": 405
+        },
+        "Figshare": {
+          "count": 2300,
+          "correct": 2100
+        },
+        "SARTAJ/untraced": {
+          "count": 186,
+          "correct": 124
+        }
+      },
+      "vs_dense_specialist": {
+        "corrected": 77,
+        "regressed": 38,
+        "accuracy_change_pp": 1.3360739979445015,
+        "grouped_bootstrap_95_pp": [
+          0.3097931888284837,
+          2.4447529885876413
+        ]
+      }
+    }
+  },
+  "specialist_effect": {
+    "corrected": 14,
+    "regressed": 29,
+    "accuracy_change_pp": -0.513874614594039,
+    "grouped_bootstrap_95_pp": [
+      -1.0032463028975753,
+      -0.03257223026370167
+    ]
+  },
+  "correct_backbone_count": [
+    141,
+    154,
+    287,
+    2337
+  ]
+}

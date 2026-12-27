@@ -1,8 +1,8 @@
-    tensorflow>=2.15
-    numpy
-    pandas
-    matplotlib
-    scikit-learn
-    pillow
-    flask
-    flask-cors
+tensorflow>=2.16
+numpy
+scipy
+matplotlib
+scikit-learn>=1.4
+threadpoolctl
+pillow>=10
+flask>=3

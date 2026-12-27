@@ -1,0 +1,32 @@
+[
+  {
+    "fold": 0,
+    "count": 24,
+    "labels_match": true,
+    "max_logit_difference": 0.007454872131347656
+  },
+  {
+    "fold": 1,
+    "count": 24,
+    "labels_match": true,
+    "max_logit_difference": 0.011051177978515625
+  },
+  {
+    "fold": 2,
+    "count": 24,
+    "labels_match": true,
+    "max_logit_difference": 0.007272005081176758
+  },
+  {
+    "fold": 3,
+    "count": 24,
+    "labels_match": true,
+    "max_logit_difference": 0.008057594299316406
+  },
+  {
+    "fold": 4,
+    "count": 24,
+    "labels_match": true,
+    "max_logit_difference": 0.012172698974609375
+  }
+]

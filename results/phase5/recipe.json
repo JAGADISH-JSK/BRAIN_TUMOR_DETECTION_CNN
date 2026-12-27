@@ -1,0 +1,15 @@
+{
+  "seed": 142,
+  "views": 4,
+  "head_epochs": 10,
+  "fine_epochs": 6,
+  "binary_epochs": 14,
+  "fine_batch": 48,
+  "head_lr": 0.003,
+  "fine_lr": 7e-05,
+  "binary_lr": 0.001,
+  "specialist_weight": 0.4,
+  "schedule": "fixed",
+  "frozen_through": "pool4_pool",
+  "manifest": "163246efc56c58edd9a30b52e23c413dac3ab9bb744a3c626b45b67e64e408dd"
+}

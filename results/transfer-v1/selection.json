@@ -1,0 +1,119 @@
+{
+  "selected": "densenet121",
+  "candidates": {
+    "efficientnet_b0": {
+      "backbone": "efficientnet_b0",
+      "classes": [
+        "glioma",
+        "meningioma",
+        "notumor",
+        "pituitary"
+      ],
+      "source": "prepared/kaggle-v2",
+      "manifest": "0a146b2d779b66247569da42fd1c9f0256bdbdfa705bbcd4fd60131da026a989",
+      "seed": 42,
+      "imagenet": true,
+      "frozen_through": "block6a_project_bn",
+      "augmented_views": 1,
+      "batch": 16,
+      "class_weights": [
+        0.5972222089767456,
+        1.1973365545272827,
+        1.6706081628799438,
+        1.1213152408599854
+      ],
+      "best": {
+        "stage": "fine",
+        "epoch": 1,
+        "loss": 0.15678662061691284,
+        "train_accuracy": 0.9360465407371521,
+        "macro_f1": 0.9335034783449891,
+        "accuracy": 0.9419191919191919,
+        "glioma_recall": 0.963855421686747,
+        "seconds": 38.38
+      },
+      "validation": {
+        "macro_f1": 0.9335034783449891,
+        "accuracy": 0.9419191919191919,
+        "glioma_recall": 0.963855421686747
+      },
+      "checkpoint_sha256": "bfe3befa6dbaf54c8477ad771fa04d8b829d88cee9b72301c2215ab7c8948b45"
+    },
+    "densenet121": {
+      "backbone": "densenet121",
+      "classes": [
+        "glioma",
+        "meningioma",
+        "notumor",
+        "pituitary"
+      ],
+      "source": "prepared/kaggle-v2",
+      "manifest": "0a146b2d779b66247569da42fd1c9f0256bdbdfa705bbcd4fd60131da026a989",
+      "seed": 42,
+      "imagenet": true,
+      "frozen_through": "pool4_pool",
+      "augmented_views": 1,
+      "batch": 16,
+      "class_weights": [
+        0.5972222089767456,
+        1.1973365545272827,
+        1.6706081628799438,
+        1.1213152408599854
+      ],
+      "best": {
+        "stage": "fine",
+        "epoch": 11,
+        "loss": 0.00013406922516878694,
+        "train_accuracy": 1.0,
+        "macro_f1": 0.9542061403699645,
+        "accuracy": 0.9595959595959596,
+        "glioma_recall": 0.9819277108433735,
+        "seconds": 10.78
+      },
+      "validation": {
+        "macro_f1": 0.9542061403699645,
+        "accuracy": 0.9595959595959596,
+        "glioma_recall": 0.9819277108433735
+      },
+      "checkpoint_sha256": "2125571b87ec67b103527997e762fb4c8802492bcc43beebf7f7e2e201b3ab56"
+    },
+    "efficientnet_v2_b0": {
+      "backbone": "efficientnet_v2_b0",
+      "classes": [
+        "glioma",
+        "meningioma",
+        "notumor",
+        "pituitary"
+      ],
+      "source": "prepared/kaggle-v2",
+      "manifest": "0a146b2d779b66247569da42fd1c9f0256bdbdfa705bbcd4fd60131da026a989",
+      "seed": 42,
+      "imagenet": true,
+      "frozen_through": "block6a_project_bn",
+      "augmented_views": 1,
+      "batch": 16,
+      "class_weights": [
+        0.5972222089767456,
+        1.1973365545272827,
+        1.6706081628799438,
+        1.1213152408599854
+      ],
+      "best": {
+        "stage": "fine",
+        "epoch": 10,
+        "loss": 7.026258390396833e-05,
+        "train_accuracy": 1.0,
+        "macro_f1": 0.940395983720187,
+        "accuracy": 0.946969696969697,
+        "glioma_recall": 0.9759036144578314,
+        "seconds": 13.97
+      },
+      "validation": {
+        "macro_f1": 0.940395983720187,
+        "accuracy": 0.946969696969697,
+        "glioma_recall": 0.9759036144578314
+      },
+      "checkpoint_sha256": "dd34bbda763bed8f859a1ecfdbcfeb4a26b1d9970af5f5a3dd25dd1f939db3ec"
+    }
+  }
+}

@@ -1,15 +1,14 @@
-/** One row per class, sorted from most to least likely. */
-export default function ProbabilityBars({ probabilities }) {
-  const rows = Object.entries(probabilities).sort((a, b) => b[1] - a[1]);
-  return (
-    <ul className="probs">
-      {rows.map(([name, p], i) => (
-        <li key={name} className={i === 0 ? "lead" : undefined}>
-          <span className="p-name">{name}</span>
-          <span className="p-bar" aria-hidden="true"><span style={{ width: `${p * 100}%` }} /></span>
-          <span className="p-val">{(p * 100).toFixed(1)}%</span>
-        </li>
-      ))}
-    </ul>
-  );
+import React from "react";
+
+export const labels = { glioma: "Glioma", meningioma: "Meningioma", notumor: "No tumor", pituitary: "Pituitary tumor" };
+export const pct = n => (n * 100).toFixed(1) + "%";
+
+export default function ProbabilityBars({ result }) {
+  return <div className="bars">
+    {Object.entries(result.probabilities).sort((a,b) => b[1]-a[1]).map(([key, value]) =>
+      <div key={key} className={key === result.label ? "winner" : ""}>
+        <div className="row"><span>{labels[key]}</span><strong>{pct(value)}</strong></div>
+        <div className="track"><div style={{width: pct(value)}}/></div>
+      </div>)}
+  </div>;
 }

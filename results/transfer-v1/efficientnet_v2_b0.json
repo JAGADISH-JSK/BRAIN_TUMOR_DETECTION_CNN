@@ -1,0 +1,242 @@
+[
+  {
+    "stage": "head",
+    "epoch": 1,
+    "loss": 0.6230711340904236,
+    "train_accuracy": 0.7548028230667114,
+    "macro_f1": 0.8468110318866123,
+    "accuracy": 0.8560606060606061,
+    "glioma_recall": 0.8493975903614458,
+    "seconds": 4.39
+  },
+  {
+    "stage": "head",
+    "epoch": 2,
+    "loss": 0.35714295506477356,
+    "train_accuracy": 0.862740159034729,
+    "macro_f1": 0.8626154476720922,
+    "accuracy": 0.8762626262626263,
+    "glioma_recall": 0.9216867469879518,
+    "seconds": 0.44
+  },
+  {
+    "stage": "head",
+    "epoch": 3,
+    "loss": 0.30884188413619995,
+    "train_accuracy": 0.8829625844955444,
+    "macro_f1": 0.8762909599451644,
+    "accuracy": 0.8863636363636364,
+    "glioma_recall": 0.9036144578313253,
+    "seconds": 0.33
+  },
+  {
+    "stage": "head",
+    "epoch": 4,
+    "loss": 0.27695196866989136,
+    "train_accuracy": 0.8897876739501953,
+    "macro_f1": 0.8883408974129221,
+    "accuracy": 0.898989898989899,
+    "glioma_recall": 0.9216867469879518,
+    "seconds": 0.32
+  },
+  {
+    "stage": "head",
+    "epoch": 5,
+    "loss": 0.24152372777462006,
+    "train_accuracy": 0.9029322266578674,
+    "macro_f1": 0.8785329323573228,
+    "accuracy": 0.8863636363636364,
+    "glioma_recall": 0.891566265060241,
+    "seconds": 0.35
+  },
+  {
+    "stage": "head",
+    "epoch": 6,
+    "loss": 0.2279137223958969,
+    "train_accuracy": 0.9092517495155334,
+    "macro_f1": 0.8971521429677697,
+    "accuracy": 0.9065656565656566,
+    "glioma_recall": 0.9457831325301205,
+    "seconds": 0.35
+  },
+  {
+    "stage": "head",
+    "epoch": 7,
+    "loss": 0.22240227460861206,
+    "train_accuracy": 0.9138018488883972,
+    "macro_f1": 0.902393103701542,
+    "accuracy": 0.9116161616161617,
+    "glioma_recall": 0.927710843373494,
+    "seconds": 0.33
+  },
+  {
+    "stage": "head",
+    "epoch": 8,
+    "loss": 0.20824959874153137,
+    "train_accuracy": 0.9095045328140259,
+    "macro_f1": 0.9063088402752684,
+    "accuracy": 0.9141414141414141,
+    "glioma_recall": 0.9096385542168675,
+    "seconds": 0.32
+  },
+  {
+    "stage": "head",
+    "epoch": 9,
+    "loss": 0.2018415778875351,
+    "train_accuracy": 0.9188574552536011,
+    "macro_f1": 0.9047475992611645,
+    "accuracy": 0.9141414141414141,
+    "glioma_recall": 0.9397590361445783,
+    "seconds": 0.36
+  },
+  {
+    "stage": "head",
+    "epoch": 10,
+    "loss": 0.19191865622997284,
+    "train_accuracy": 0.9239130616188049,
+    "macro_f1": 0.8949972194328324,
+    "accuracy": 0.9040404040404041,
+    "glioma_recall": 0.9156626506024096,
+    "seconds": 0.39
+  },
+  {
+    "stage": "head",
+    "epoch": 11,
+    "loss": 0.19388213753700256,
+    "train_accuracy": 0.9175935387611389,
+    "macro_f1": 0.8935700162364615,
+    "accuracy": 0.898989898989899,
+    "glioma_recall": 0.8855421686746988,
+    "seconds": 0.42
+  },
+  {
+    "stage": "head",
+    "epoch": 12,
+    "loss": 0.1791941076517105,
+    "train_accuracy": 0.9269464015960693,
+    "macro_f1": 0.9074986267395172,
+    "accuracy": 0.9166666666666666,
+    "glioma_recall": 0.9457831325301205,
+    "seconds": 0.38
+  },
+  {
+    "stage": "fine",
+    "epoch": 1,
+    "loss": 0.11261585354804993,
+    "train_accuracy": 0.9514661431312561,
+    "macro_f1": 0.9223951496985882,
+    "accuracy": 0.9267676767676768,
+    "glioma_recall": 0.9457831325301205,
+    "seconds": 38.54
+  },
+  {
+    "stage": "fine",
+    "epoch": 2,
+    "loss": 0.03667384013533592,
+    "train_accuracy": 0.9881193041801453,
+    "macro_f1": 0.9182404354634222,
+    "accuracy": 0.9191919191919192,
+    "glioma_recall": 0.8975903614457831,
+    "seconds": 19.47
+  },
+  {
+    "stage": "fine",
+    "epoch": 3,
+    "loss": 0.008797433227300644,
+    "train_accuracy": 0.998230516910553,
+    "macro_f1": 0.9283722717933245,
+    "accuracy": 0.9318181818181818,
+    "glioma_recall": 0.9518072289156626,
+    "seconds": 17.59
+  },
+  {
+    "stage": "fine",
+    "epoch": 4,
+    "loss": 0.0016367732314392924,
+    "train_accuracy": 1.0,
+    "macro_f1": 0.9223011241529859,
+    "accuracy": 0.9292929292929293,
+    "glioma_recall": 0.9698795180722891,
+    "seconds": 15.94
+  },
+  {
+    "stage": "fine",
+    "epoch": 5,
+    "loss": 0.0031928804237395525,
+    "train_accuracy": 0.9992416501045227,
+    "macro_f1": 0.9360595634511594,
+    "accuracy": 0.9419191919191919,
+    "glioma_recall": 0.963855421686747,
+    "seconds": 19.28
+  },
+  {
+    "stage": "fine",
+    "epoch": 6,
+    "loss": 0.00030217846506275237,
+    "train_accuracy": 1.0,
+    "macro_f1": 0.9360595634511594,
+    "accuracy": 0.9419191919191919,
+    "glioma_recall": 0.963855421686747,
+    "seconds": 16.77
+  },
+  {
+    "stage": "fine",
+    "epoch": 7,
+    "loss": 0.00018318960792385042,
+    "train_accuracy": 1.0,
+    "macro_f1": 0.9360595634511594,
+    "accuracy": 0.9419191919191919,
+    "glioma_recall": 0.963855421686747,
+    "seconds": 15.75
+  },
+  {
+    "stage": "fine",
+    "epoch": 8,
+    "loss": 0.00012734705524053425,
+    "train_accuracy": 1.0,
+    "macro_f1": 0.9360595634511594,
+    "accuracy": 0.9419191919191919,
+    "glioma_recall": 0.963855421686747,
+    "seconds": 13.38
+  },
+  {
+    "stage": "fine",
+    "epoch": 9,
+    "loss": 9.363822027808055e-05,
+    "train_accuracy": 1.0,
+    "macro_f1": 0.9382215587043282,
+    "accuracy": 0.9444444444444444,
+    "glioma_recall": 0.9698795180722891,
+    "seconds": 15.26
+  },
+  {
+    "stage": "fine",
+    "epoch": 10,
+    "loss": 7.026258390396833e-05,
+    "train_accuracy": 1.0,
+    "macro_f1": 0.940395983720187,
+    "accuracy": 0.946969696969697,
+    "glioma_recall": 0.9759036144578314,
+    "seconds": 13.97
+  },
+  {
+    "stage": "fine",
+    "epoch": 11,
+    "loss": 5.4607869969913736e-05,
+    "train_accuracy": 1.0,
+    "macro_f1": 0.9360595634511594,
+    "accuracy": 0.9419191919191919,
+    "glioma_recall": 0.963855421686747,
+    "seconds": 17.77
+  },
+  {
+    "stage": "fine",
+    "epoch": 12,
+    "loss": 4.3409243517089635e-05,
+    "train_accuracy": 1.0,
+    "macro_f1": 0.9382215587043282,
+    "accuracy": 0.9444444444444444,
+    "glioma_recall": 0.9698795180722891,
+    "seconds": 15.89
+  }
+]

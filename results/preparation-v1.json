@@ -1,0 +1,69 @@
+{
+  "seed": 42,
+  "classes": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+  ],
+  "size": 224,
+  "cutoff": 0.995,
+  "images": 7013,
+  "groups": 4023,
+  "invalid": 0,
+  "train_images_matching_test": 1365,
+  "counts": {
+    "train": {
+      "glioma": 828,
+      "meningioma": 413,
+      "notumor": 296,
+      "pituitary": 441
+    },
+    "validation": {
+      "glioma": 166,
+      "meningioma": 83,
+      "notumor": 59,
+      "pituitary": 88
+    },
+    "calibration": {
+      "glioma": 110,
+      "meningioma": 55,
+      "notumor": 39,
+      "pituitary": 59
+    },
+    "test": {
+      "glioma": 359,
+      "meningioma": 282,
+      "notumor": 176,
+      "pituitary": 370
+    }
+  },
+  "totals": {
+    "train": 1978,
+    "validation": 396,
+    "calibration": 263,
+    "test": 1187
+  },
+  "pre_augmented": 203,
+  "conflicts": 8,
+  "excluded": {
+    "duplicate_or_similar": 1601,
+    "matches_test": 1361,
+    "pre_augmented": 202,
+    "conflicting_labels": 25
+  },
+  "patient_ids_available": false,
+  "record_bytes": 150529,
+  "checksums": {
+    "calibration.bin": "48a4139f321f3ddc25609ebc0d58dd54477271b894a3d8dab8ca654fc1540278",
+    "calibration.csv": "f931a40b99f1f9f903c8322cb2ca88f938497dfd0b0e5686918540b25984e94e",
+    "excluded.csv": "075f18867524daa2cc1d386741bcb30dabf2b34549c99bd6d9c2de612cb2d874",
+    "manifest.csv": "ff060c4a488153131e75f1e6910d5344178eb9a5b65015a8aca4e886308c156a",
+    "test.bin": "d659e7b0b47720f884710ac02e47925d2138d08c6f41fecbcfa19ac0dde24657",
+    "test.csv": "c2636fa5a9e8f8fd5d14740850b7e395acc3d32403a8bde20b74a35f48259816",
+    "train.bin": "e8a50024d63195744eee616de3f19f843d1cd6b2e196310b484bbf600521bb00",
+    "train.csv": "08a18e8513fa6add41a724a1eafce76f054996015af7b0e4029a3e7468e28fb2",
+    "validation.bin": "7e29cf749374f6d126a1dbcd61304f9940c2f08b562e738744a6f161657eacae",
+    "validation.csv": "da0847d1439c7474bd3c20ae84472743d06cda7be0e698809ef1a568fe27274d"
+  }
+}

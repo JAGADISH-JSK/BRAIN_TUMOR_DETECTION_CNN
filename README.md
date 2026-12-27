@@ -1,297 +1,117 @@
-# 🧠 Brain Tumor Detection Using CNN
+# NeuroLens
 
-An AI-powered web application for detecting brain tumors from MRI scans using a Convolutional Neural Network (CNN). This project combines deep learning inference with a Flask backend and a React frontend to provide an interactive interface for image upload, prediction, confidence scores, class probabilities, and uncertainty estimation.
+A local research workspace for exploring four-class brain MRI slice classifiers. Upload a single de-identified JPEG or PNG or open a sample from the testing folder. Inspect the scores, compare the original and Grad-CAM views, download a text report and explore the confusion matrix.
 
-<p align="center">
-  <img src="screenshots/glioma_2x.png" alt="Brain tumor detection dashboard" width="900" />
-</p>
+**Research and education only.** An arbitrary image can receive a confident prediction. The model cannot diagnose a tumor, rule one out or establish its boundaries. Results are per image. Patient-level independence has not been verified.
 
-## Overview
+## Phase 5 · Ensemble results
 
-This project classifies brain MRI images into four categories:
+**90.58% grouped validation accuracy** across 2,919 development slices. Equal averaging of DenseNet121, EfficientNetV2-B0 and ConvNeXt-Tiny improved on DenseNet121 + specialist by 1.85 percentage points. Tumor slices predicted as no tumor fell from 26 to 19. Adding the specialist to the ensemble reduced accuracy to 90.07%.
 
-- Glioma
-- Meningioma
-- Pituitary tumor
-- No tumor
+See the [experiment and limitations](docs/ENSEMBLE.md), [class and fold comparison](results/phase5/ensemble/comparison.png) and [validation report](results/phase5/ensemble/report.json). Both designated test sets remain reserved. The 95% target remains unmet, and the dashboard still uses its earlier model.
 
-The goal is to demonstrate how a trained CNN can be integrated into a real-world medical image classification application while also surfacing model uncertainty to help users interpret predictions more carefully.
+## Phase 5 · Grouped GPU training
 
-## Features
+Across 2,919 validation slices in five folds, the frozen DenseNet121 feature SVM scored 88.11%, fine-tuned DenseNet121 scored 88.22% and adding a glioma–meningioma specialist scored **88.73%**. The combined model correctly classified 18 more slices than the baseline and labeled 26 tumor slices as no tumor, down from 39. The estimated gain remains uncertain. Some patient identifiers are missing, and both designated test partitions remain reserved. The dashboard still serves its earlier model.
 
-- Four-class brain tumor classification
-- CNN-based prediction using TensorFlow/Keras
-- Easy MRI image upload through a web interface
-- Prediction confidence display
-- Per-class probability visualization
-- Uncertainty estimation using entropy-based filtering
-- Flask REST API for model inference
-- React dashboard for displaying results
-- Responsive UI for desktop and mobile devices
-- Heatmap comparison support
+See the [training protocol](docs/PHASE5.md), [accuracy and recall chart](results/phase5/comparison.png) and [paired validation report](results/phase5/report.json).
 
-![Glioma Class](screenshots/glioma_2x.png)
+## Dataset audit and grouped pilot
 
-## Demo
+**The historical test split contains likely patient overlap.** A public study manifest matched all 7,200 Kaggle files by checksum and linked 837 of the old 1,187 test slices to 204 inferred patients also represented in training. The figures below for the older splits describe historical experiments. They cannot establish accuracy on unseen patients.
 
-<video controls width="900">
-  <source src="demo/project_demo.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+We [screened four external MRI collections](docs/DATASET_PILOT.md) and tested BrTCMI in five grouped validation folds. Kaggle alone achieved 88.11% accuracy. Adding BrTCMI directly gave 85.92%. Accounting for differences between sources gave 87.98% and reduced false “no tumor” predictions from 39 to 30. These are validation results on a redesigned split. Both designated test partitions were reserved during the pilot. The 95% test target remains unverified.
 
-## Tech Stack
+## New GPU experiments
 
-| Layer            | Technologies             |
-| ---------------- | ------------------------ |
-| Deep learning    | TensorFlow, Keras        |
-| Data processing  | NumPy, Pandas, Pillow    |
-| Backend          | Flask, Flask-CORS        |
-| Frontend         | React, JavaScript, CSS   |
-| Model evaluation | scikit-learn, Matplotlib |
-| Development      | Python, Git, GitHub      |
+The GPU input loader defaults to `prepared/kaggle-v2`, built from [Masoud Nickparvar's Brain Tumor MRI Dataset, version 2](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset/versions/2). The [source comparison](results/kaggle-v2-comparison.json) records the archive hash, local overlap and the checksums of the prepared files. The scans and derived image data stay out of Git.
 
-## Model Performance
+Use the [GPU and dataset guide](docs/TRAINING_SETUP.md) to prepare Kaggle v2, fine-tune EfficientNet-B0, DenseNet121 and EfficientNetV2-B0, and select a checkpoint. The WSL2 training environment and versioned dataset are separate from the Windows dashboard. The original local image folders and prepared v1 copy were removed after verifying every image and split against Kaggle.
 
-The trained model achieved the following results on the test dataset:
+### DenseNet121 retraining on Kaggle v2
 
-| Metric                           | Value |
-| -------------------------------- | ----: |
-| Test Accuracy                    | 94.3% |
-| Accepted Prediction Coverage     | 96.9% |
-| Accuracy on Accepted Predictions | 96.0% |
+The [second run](results/transfer-v2/report.json) correctly classified **1,023 of the same 1,187 test slices**. It corrected 42 errors and introduced 25, a net gain of 17 correct classifications. Both runs include every prediction, even when flagged for review.
 
-### Classification Report
+| Metric | DenseNet121 v1 | DenseNet121 v2 |
+| --- | ---: | ---: |
+| Validation accuracy | 95.96% | 94.70% |
+| Test accuracy | 84.75% | 86.18% |
+| Test macro F1 | 83.36% | 84.77% |
+| Glioma recall | 80.22% | 85.52% |
+| Meningioma recall | 65.60% | 67.73% |
+| No-tumor recall | 97.16% | 95.45% |
+| Pituitary recall | 97.84% | 96.49% |
+| Tumor slices predicted as no tumor | 75 | 70 |
 
-| Class      | Precision | Recall | F1-Score |
-| ---------- | --------: | -----: | -------: |
-| Glioma     |     99.0% |  80.6% |    88.9% |
-| Meningioma |     86.4% |  97.2% |    91.5% |
-| No Tumor   |     96.2% | 100.0% |    98.0% |
-| Pituitary  |     97.5% |  99.0% |    98.3% |
+The [baseline audit](results/transfer-v2/baseline.json) found a gap in source coverage. For glioma and meningioma slices with original dimensions other than 512 × 512, correct classifications rose from 48 to 60 out of 166. These groups still account for 106 of 164 errors. The training split has only 23 examples across these two groups, all meningioma. Original dimensions can be a proxy for several differences in how images were produced.
 
-> These metrics are reported from the model evaluation and should be interpreted as research-oriented results rather than clinical diagnosis metrics.
+The [v2 training guide](docs/TRAINING_SETUP.md#6-densenet121-retraining-and-error-analysis) explains the normalization, augmentation, weighting, selection and prediction commands. See the [paired comparison chart](results/transfer-v2/comparison.png). The v1 test errors informed this redesign, so confirmation requires a new patient-separated evaluation. The Windows dashboard still uses the historical model.
 
-## Project Structure
+### First Kaggle v2 experiment
 
-```text
-BRAIN_TUMOR_DETECTION_CNN/
-├── backend/
-│   ├── model/
-│   ├── utils/
-│   ├── __init__.py
-│   ├── app.py
-│   └── config.py
-├── data/
-├── demo/
-│   └── project_demo.mp4
-├── frontend/
-│   ├── src/
-│   ├── package.json
-│   └── vite.config.js
-├── screenshots/
-│   ├── glioma_2x.png
-│   ├── meningioma_2x.png
-│   └── pituitary_2x.png
-├── training/
-├── weights/
-│   ├── brain_tumor_model.keras
-│   └── class_names.json
-├── .gitignore
-├── LICENSE
-├── README.md
-├── requirements.txt
-├── start.ps1
-├── app.py
-├── make_small.py
-└── .gitattributes
-```
+We trained on 1,978 images, selected by macro F1 on 396 validation images and calibrated DenseNet121 on 263 separate images. Macro F1 gives equal weight to each of the four classes. The [selection record](results/transfer-v1/selection.json) identifies each saved checkpoint.
 
-## Installation
+| ImageNet model | Validation accuracy | Validation macro F1 |
+| --- | ---: | ---: |
+| DenseNet121 | 95.96% | 95.42% |
+| EfficientNetV2-B0 | 94.70% | 94.04% |
+| EfficientNet-B0 | 94.19% | 93.35% |
 
-### Prerequisites
+DenseNet121 classified **1,006 of 1,187 held-out slices correctly (84.75% accuracy, 83.36% macro F1)**. This includes all 172 images flagged for review. Meningioma had the lowest recall at 185 of 282 (65.60%). The model predicted “no tumor” for 32 glioma, 42 meningioma and one pituitary image. See the [test report](results/transfer-v1/report.json) and [validation curves and confusion matrix](results/transfer-v1/evaluation.png).
 
-- Python 3.9+
-- Node.js 18+
-- npm
-- Git
-- A trained model file in the `weights/` directory
+Test accuracy was 11.21 percentage points below validation accuracy. The old dashboard benchmark used different test images, so these scores do not establish an improvement. The dataset lacks patient identifiers. A future evaluation should use an independent patient cohort. The Windows dashboard still serves ResNet50V2 + SVM. See [local prediction instructions](docs/TRAINING_SETUP.md#5-inspect-the-results-and-score-a-slice-locally) to try DenseNet121 separately.
 
-### 1) Clone the repository
+## Start on Windows
 
-```bash
-git clone https://github.com/JAGADISH-JSK/BRAIN_TUMOR_DETECTION_CNN.git
-cd BRAIN_TUMOR_DETECTION_CNN
-```
+With this workspace's existing environment and trained files, run the following from the project root.
 
-### 2) Create a virtual environment
-
-```bash
-python -m venv venv
-```
-
-Activate it:
-
-- Windows PowerShell:
-
-```powershell
-.\venv\Scripts\Activate.ps1
-```
-
-- macOS/Linux:
-
-```bash
-source venv/bin/activate
-```
-
-### 3) Install backend dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4) Install frontend dependencies
-
-```bash
-cd frontend
-npm install
-cd ..
-```
-
-### 5) Verify model files
-
-Ensure the trained model and labels are present:
-
-```text
-weights/
-├── brain_tumor_model.keras
-└── class_names.json
-```
-
-If the files are stored somewhere else, update the backend configuration accordingly.
-
-## Running the Application
-
-### Option 1: Use the project launcher
-
-From the repository root:
-
-```powershell
+~~~powershell
 powershell -ExecutionPolicy Bypass -File .\start.ps1
-```
+~~~
 
-This helps launch the backend and frontend together.
+Open [NeuroLens](http://127.0.0.1:5000) after the server prints Ready. Keep the terminal open. Ctrl+C stops it. The launcher builds the React app and runs Flask locally. Add -Legacy to load the original Keras checkpoint for comparison.
 
-### Option 2: Run manually
+## Fresh checkout
 
-Start the Flask backend:
+Install Python with a compatible TensorFlow build and Node.js 20 or newer. The local Windows run used Python 3.14 with TensorFlow 2.22.0rc0. For a fresh environment, Python 3.12 with a compatible stable TensorFlow wheel is an option.
 
-```bash
-python app.py
-```
+~~~powershell
+py -3.12 -m venv venv
+.\venv\Scripts\python -m pip install -r requirements.txt
+npm.cmd --prefix frontend ci
+~~~
 
-In a new terminal, start the frontend:
+The dataset and weights are excluded from Git. Follow the GPU guide above for training. For the Windows dashboard, supply its saved inference weights before running the following commands.
 
-```bash
-cd frontend
-npm run dev
-```
+~~~powershell
+.\venv\Scripts\python -m unittest discover -s tests -v
+powershell -ExecutionPolicy Bypass -File .\start.ps1
+~~~
 
-Then open the local URL displayed in the terminal, usually:
+For inference alone, supply encoder.weights.h5, head.npz and report.json under weights/research/. To use the legacy fallback, supply weights/brain_tumor_model.keras and weights/class_names.json. Samples appear only when their corresponding dataset files exist. Use npm.cmd --prefix frontend run dev for a Vite development server with a local API proxy.
 
-```text
-http://localhost:5173
-```
+## Historical dashboard evaluation
 
-## How It Works
+The [ResNet50V2 + SVM report](results/research.json) comes from the earlier 7,013-image dataset. The audit excluded 1,365 training images in similarity groups shared with testing, including 111 exact matches at model input resolution. It excluded another 13 images with conflicting group labels.
 
-1. The user uploads a brain MRI image from the frontend.
-2. The backend preprocesses the image to match the model input format.
-3. The CNN predicts class probabilities for all supported categories.
-4. The highest-probability class is selected as the final prediction.
-5. Confidence and uncertainty measures are computed.
-6. The frontend displays the result, probability distribution, and uncertainty information.
+| Split | Images | Accuracy | Macro F1 |
+| --- | ---: | ---: | ---: |
+| Validation, selected configuration | 409 | 93.89% | 94.05% |
+| All test images | 1,584 | 88.95% | 88.76% |
+| One image per test similarity group | 1,293 | 87.24% | 86.77% |
 
-## API Usage
+The fitted classifier uses features from two depths of an ImageNet ResNet50V2, four class-balanced support vector machines and a validation-derived temperature. It was selected from nine configurations, then refit on 4,051 eligible training images. See [methodology and limitations](docs/ARCHITECTURE.md).
 
-The backend exposes an inference endpoint for image-based prediction.
+The [historical report](results/metrics.txt) recorded 94.1% with the previous split and stochastic evaluation. The new result does not demonstrate an accuracy gain. The original split allowed related images on both sides. Screenshots, videos, archives and plots from the previous interface and model are historical.
 
-### Endpoint
+The [direct comparison](results/comparison.json) uses the 527 test slices whose similarity groups have no matches anywhere in the original Training folder. Running both saved models deterministically on those slices gave 451 correct predictions for the original model (85.58%) and 447 for the research model (84.82%). This subset is imbalanced, with only 23 no-tumor images and 269 glioma images. Run `python -m training.compare` to reproduce the comparison with both checkpoints and the matching local dataset. The dashboard defaults to the research model because it has an audited training split and a linked evaluation report.
 
-```http
-POST /predict
-```
+## Local API
 
-### Example request using Python
+- GET /health returns model availability, class order, available sample indices and the active evaluation report.
+- POST /predict accepts a multipart field named image. Limits are 8 MB, one frame, at least 32 pixels along each axis and at most 16 megapixels. The response includes a label, model scores, normalized entropy, a review flag and a base64 PNG overlay when available.
+- No uploaded images are written to the project by the API. The browser keeps the current scan and up to eight session results in memory. Downloaded reports and clipboard content are controlled by the user.
 
-```python
-import requests
+This is a loopback development server. Do not expose it to a public network. The repository's historical deployment files do not bundle the locally trained assets.
 
-url = "http://127.0.0.1:5000/predict"
-files = {"image": open("sample.jpg", "rb")}
-
-response = requests.post(url, files=files)
-print(response.json())
-```
-
-### Example response
-
-```json
-{
-  "label": "glioma",
-  "confidence": 0.91,
-  "uncertainty": 0.12,
-  "threshold": 0.35,
-  "needs_review": false,
-  "probabilities": {
-    "glioma": 0.91,
-    "meningioma": 0.03,
-    "notumor": 0.02,
-    "pituitary": 0.04
-  }
-}
-```
-
-## Uncertainty Estimation
-
-This project includes entropy-based uncertainty estimation to flag low-confidence or ambiguous predictions. The threshold can be adjusted to control when a prediction should be marked for review.
-
-```python
-ENTROPY_THRESHOLD = float(os.environ.get("ENTROPY_THRESHOLD", 0.35))
-```
-
-This is an interpretive indicator and should not be treated as clinical certainty.
-
-## Future Improvements
-
-- Add Grad-CAM or saliency map visualizations
-- Improve recall for difficult classes
-- Evaluate the model on more diverse MRI datasets
-- Add confusion matrix and analytics dashboards
-- Improve API validation and logging
-- Deploy the app to a cloud hosting platform
-- Add automated tests for preprocessing and inference
-
-## Use Cases
-
-- Educational deep learning projects
-- MRI image classification demos
-- AI + healthcare experimentation
-- Full-stack ML application prototyping
-
-## Disclaimer
-
-This project is intended for educational and research purposes only. It is not a medical diagnostic tool and should not be used to diagnose or rule out brain tumors. Any prediction should be reviewed by a qualified medical professional.
-
-## Author
-
-This project was developed to explore CNN-based medical image classification, uncertainty estimation, and full-stack AI application development.
-
-## License
-
-This project is available under the [MIT License](LICENSE).
-
-## Project Links
-
-- GitHub Repository: https://github.com/JAGADISH-JSK/BRAIN_TUMOR_DETECTION_CNN
-- Demo Folder: `demo/project_demo.mp4`
-- Model Weights: `weights/brain_tumor_model.keras`
+[MIT license](LICENSE)

@@ -1,15 +1,20 @@
-# Starts the backend and the frontend, each in its own PowerShell window.
-# Run from the project root:
-#   powershell -ExecutionPolicy Bypass -File .\start.ps1
-# Optional: change the review threshold, e.g.  -Threshold 0.25
-param([string]$Threshold = "0.18")
-
-$root = $PSScriptRoot
-
-$backend = "cd '$root'; .\venv\Scripts\Activate.ps1; `$env:ENTROPY_THRESHOLD = '$Threshold'; python -m backend.app"
-$frontend = "cd '$root\frontend'; if (-not (Test-Path node_modules)) { npm install }; npm run dev"
-
-Start-Process powershell -ArgumentList "-NoExit", "-Command", $backend
-Start-Process powershell -ArgumentList "-NoExit", "-Command", $frontend
-
-Write-Host "Two windows opened. Wait for the backend window to print 'Ready', then open the link shown in the frontend window (usually http://localhost:5173)."
+# Launch the local workspace from any working directory.
+param([switch]$Legacy)
+$ErrorActionPreference = "Stop"
+Push-Location $PSScriptRoot
+try {
+    $python = Join-Path $PSScriptRoot "venv\Scripts\python.exe"
+    if (-not (Test-Path $python)) { throw "Create venv and install requirements.txt first. See README.md." }
+    if (-not (Test-Path "frontend\node_modules")) {
+        npm.cmd --prefix frontend ci
+        if ($LASTEXITCODE) { throw "npm ci failed" }
+    }
+    npm.cmd --prefix frontend run build
+    if ($LASTEXITCODE) { throw "Frontend build failed" }
+    $previous = $env:MRI_MODEL
+    try {
+        if ($Legacy) { $env:MRI_MODEL = "legacy" }
+        Write-Host "Open http://127.0.0.1:5000 after the model is ready."
+        & $python -m backend.app
+    } finally { $env:MRI_MODEL = $previous }
+} finally { Pop-Location }
