@@ -18,7 +18,7 @@ WEIGHTS = Path("weights/phase6")
 SIZE = 320
 
 
-def enhance(raw, clahe):
+def enhance(raw, clahe, *, size=SIZE, trim=True):
     import cv2
     with Image.open(io.BytesIO(raw), formats=["JPEG", "PNG"]) as src:
         if min(src.size) < 32 or src.width * src.height > 16_000_000:
@@ -38,10 +38,12 @@ def enhance(raw, clahe):
 
     top, bottom = bounds(mask.any(axis=1))
     left, right = bounds(mask.any(axis=0))
-    crop = x[top:bottom, left:right]
+    crop = x[top:bottom, left:right] if trim else x
     scaled = np.clip(crop.astype("float32") * (255./high), 0, 255).astype("uint8")
-    fitted = np.asarray(ImageOps.pad(Image.fromarray(scaled), (SIZE, SIZE),
+    fitted = np.asarray(ImageOps.pad(Image.fromarray(scaled), (size, size),
                                     method=Image.Resampling.BICUBIC, color=0))
+    if clahe is None:
+        return fitted, 1 - crop.size/x.size
     enhanced = cv2.addWeighted(fitted, .65, clahe.apply(fitted), .35, 0.)
     enhanced[fitted == 0] = 0
     return enhanced, 1 - crop.size/x.size

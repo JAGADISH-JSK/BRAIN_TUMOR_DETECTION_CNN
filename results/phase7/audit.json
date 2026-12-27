@@ -1,0 +1,57 @@
+{
+  "manifest": "163246efc56c58edd9a30b52e23c413dac3ab9bb744a3c626b45b67e64e408dd",
+  "count": 82,
+  "groups": 44,
+  "by_label": {
+    "glioma": 57,
+    "meningioma": 25
+  },
+  "by_source": {
+    "Figshare": {
+      "glioma": {
+        "total": 1085,
+        "shared_swaps": 47,
+        "all_swaps": 94
+      },
+      "meningioma": {
+        "total": 546,
+        "shared_swaps": 16,
+        "all_swaps": 38
+      }
+    },
+    "SARTAJ/untraced": {
+      "glioma": {
+        "total": 52,
+        "shared_swaps": 10,
+        "all_swaps": 15
+      },
+      "meningioma": {
+        "total": 104,
+        "shared_swaps": 9,
+        "all_swaps": 16
+      }
+    }
+  },
+  "figshare_check": {
+    "consistent": 63,
+    "unlinked": 19
+  },
+  "group_size_histogram": {
+    "8": 2,
+    "1": 31,
+    "5": 1,
+    "3": 4,
+    "2": 4,
+    "4": 1,
+    "6": 1
+  },
+  "group_count_with_multiple_errors": 13,
+  "with_peers": 63,
+  "with_correct_peer": 55,
+  "mixed_label_rows": 0,
+  "flagged_by_crop_audit": 1,
+  "unanimous": 71,
+  "score_at_least_90": 36,
+  "recovered_by_eff320": 14,
+  "labels_changed": 0
+}

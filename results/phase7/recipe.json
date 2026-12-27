@@ -1,0 +1,38 @@
+{
+  "backbone": "DenseNet121",
+  "cut": "conv5_block12_concat",
+  "views": 3,
+  "seed": 142,
+  "head_epochs": 10,
+  "fine_epochs": 5,
+  "head_lr": 0.003,
+  "fine_lr": 7e-05,
+  "head_batch": 128,
+  "fine_batch": 48,
+  "folds": 5,
+  "labels": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+  ],
+  "primary": "phase5_plus_rad",
+  "inputs": {
+    "manifest": "163246efc56c58edd9a30b52e23c413dac3ab9bb744a3c626b45b67e64e408dd",
+    "count": 2919,
+    "trimmed": 2231,
+    "sizes": {
+      "control": 224,
+      "crop": 224,
+      "clahe": 224,
+      "resolution": 320
+    },
+    "opencv": "5.0.0",
+    "hashes": {
+      "control": "84cab0e8243c8de2237eb763322cf347290f9c0785dd28f206f7e2dc20dc86e8",
+      "crop": "ab1e427e380f884d0bdf4513691789645b535e98e89b117e46b05dfd1988767c",
+      "clahe": "d13a1896293540608d0fa2240b852c229cf8920c5b9de3b98813f88f11cd7abb",
+      "resolution": "d7300f9dae6c0e10dc0b53e9b05447c3f35eb46e151bab0b0539e8dbb834a57a"
+    }
+  }
+}
