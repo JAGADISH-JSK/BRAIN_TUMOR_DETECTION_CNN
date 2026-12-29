@@ -48,7 +48,7 @@ def read_mat(raw):
     return x, mask, pid, label
 
 
-def prepare():
+def prepare(grid=GRID, root=ROOT, out=OUT):
     import cv2
     cv2.setNumThreads(1)
     info, y, folds, _, _ = dataset()
@@ -67,7 +67,7 @@ def prepare():
             refs.setdefault(meta["figshare_id"], []).append(i)
 
     quality = np.zeros((len(y), 3), "float32")
-    masks = np.zeros((len(y), GRID, GRID), "float32")
+    masks = np.zeros((len(y), grid, grid), "float32")
     centers = np.zeros_like(masks, dtype=bool)
     skipped, orientations = Counter(), Counter()
     for key in ARCHIVES:
@@ -96,8 +96,8 @@ def prepare():
                         skipped["weak_or_ambiguous"] += 1
                         continue
                     mk = orient(mask, code)
-                    masks[i] = cv2.resize(mk.astype("float32"), (GRID, GRID), interpolation=cv2.INTER_AREA)
-                    pos = ((np.arange(GRID)+.5)*len(mk)/GRID).astype(int)
+                    masks[i] = cv2.resize(mk.astype("float32"), (grid, grid), interpolation=cv2.INTER_AREA)
+                    pos = ((np.arange(grid)+.5)*len(mk)/grid).astype(int)
                     centers[i] = mk[np.ix_(pos, pos)]
                     orientations[str(code)] += 1
         print(key, "accepted", sum(orientations.values()), flush=True)
@@ -106,16 +106,17 @@ def prepare():
     valid = masks.sum(axis=(1, 2)) > 0
     if valid.sum() != sum(orientations.values()) or not valid.any() or (y[valid] == 2).any():
         raise ValueError("Unexpected mask inventory")
-    target = ROOT / "targets.npz"
+    root.mkdir(exist_ok=True, parents=True)
+    target = root / "targets.npz"
     np.savez(target, masks=masks, centers=centers, quality=quality)
-    summary = dict(manifest=info["manifest"], sha256=file_digest(target), grid=GRID,
+    summary = dict(manifest=info["manifest"], sha256=file_digest(target), grid=grid,
                    min_correlation=MIN_CORR, min_gap=MIN_GAP, masks=int(valid.sum()),
                    without_mask=int(sum(~valid)), rejected=skipped, orientations=orientations,
                    fold_counts=np.bincount(folds[valid]).tolist(),
                    by_label=Counter(r["label"] for i, r in enumerate(rows) if valid[i]),
                    median_correlation=float(np.median(quality[valid, 1])))
-    OUT.mkdir(exist_ok=True, parents=True)
-    (OUT / "masks.json").write_text(json.dumps(summary, indent=2)+"\n")
+    out.mkdir(exist_ok=True, parents=True)
+    (out / "masks.json").write_text(json.dumps(summary, indent=2)+"\n")
     print(summary)
 
 

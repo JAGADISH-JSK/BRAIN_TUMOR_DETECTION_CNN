@@ -4,6 +4,12 @@ A local research workspace for exploring four-class brain MRI slice classifiers.
 
 **Research and education only.** An arbitrary image can receive a confident prediction. The model cannot diagnose a tumor, rule one out or establish its boundaries. Results are per image. Patient-level independence has not been verified.
 
+## Final training · Higher-resolution attention
+
+**94.69% grouped validation accuracy** (2,764 of 2,919 slices) using an equal blend of the prior 224 px predictions and the fine-tuned 320 px ensemble. This is 21 additional correct predictions over 93.97%. Reaching 95% on these folds would require another 10. At 320 px alone, accuracy stayed at 94.21% after deeper fine-tuning. Both designated test sets remain reserved and the dashboard remains unchanged.
+
+See the [training design and limitations](docs/FINAL_TRAINING.md), [comparison chart](results/final-regions/comparison.png) and [paired results](results/final-regions/report.json).
+
 ## Phase 7 · Tumor-region supervision and ensemble weights
 
 The three region-focused models reached **93.97% grouped validation accuracy** with equal weights (2,743 of 2,919). The previous ensemble scored 90.72%. Learning weights inside each training split gave 93.87%, with 14 tumor slices labeled no tumor compared with 16 for equal weights. The planned blend of the previous and learned ensembles reached 92.29%.

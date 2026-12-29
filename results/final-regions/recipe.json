@@ -1,0 +1,37 @@
+{
+  "seed": 142,
+  "members": [
+    "densenet121",
+    "efficientnet_v2_b0",
+    "convnext_tiny"
+  ],
+  "folds": 5,
+  "size": 320,
+  "grid": 10,
+  "hidden": 128,
+  "epochs": 16,
+  "batch": 96,
+  "lr": 0.0015,
+  "mask_weight": 0.35,
+  "class_weight_power": -0.35,
+  "fine_epochs": 3,
+  "fine_batch": 32,
+  "primary": "tuned320",
+  "multiscale_share": 0.5,
+  "fine": {
+    "densenet121": {
+      "first": "conv5_block9_",
+      "lr": 2.5e-05
+    },
+    "efficientnet_v2_b0": {
+      "first": "block6e_",
+      "lr": 1.5e-05
+    },
+    "convnext_tiny": {
+      "first": "convnext_tiny_stage_3_block_1_",
+      "lr": 6e-06
+    }
+  },
+  "manifest": "163246efc56c58edd9a30b52e23c413dac3ab9bb744a3c626b45b67e64e408dd",
+  "targets": "c2538f1a6078cb97de2bc1cae7f9796c3876caf6baaa109b5107deb4a16ee4d3"
+}

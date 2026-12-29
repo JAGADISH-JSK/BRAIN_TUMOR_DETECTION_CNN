@@ -44,7 +44,7 @@ def load_features(name, info, n):
 def network(channels, pooled, plan):
     # No auxiliary target or ground truth mask is an input to this model.
     layer = keras.layers
-    x = keras.Input((49, channels), dtype="float16")
+    x = keras.Input((plan.get("grid", 7)**2, channels), dtype="float16")
     p = keras.Input((pooled,), dtype="float16")
     z = layer.LayerNormalization(center=False, scale=False)(x)
     z = layer.Dropout(.15, noise_shape=(None, 1, channels))(z)
@@ -62,40 +62,57 @@ def network(channels, pooled, plan):
     return keras.Model([x, p], [scores, attention])
 
 
-def make_trainer(x, p, y, masks, plan):
-    model = network(int(x.shape[-1]), int(p.shape[-1]), plan)
-    optimizer = keras.optimizers.AdamW(plan["lr"], weight_decay=.0001, clipnorm=1.)
-    optimizer.build(model.trainable_variables)
-    variables = [*model.variables, *optimizer.variables]
+def make_trainer(x, p, y, masks, plan, *, head=None, tail=None):
+    grid = plan.get("grid", 7)
+    model = head if head is not None else network(int(x.shape[-1]), int(p.shape[-1]), plan)
+    trainable = list(model.trainable_variables)
+    if tail is not None:
+        trainable.extend(tail.trainable_variables)
+    optimizer = keras.optimizers.AdamW(plan["lr"], weight_decay=.0001, clipnorm=1.,
+                                       loss_scale_factor=128. if tail is not None else None)
+    optimizer.build(trainable)
+    # The second stage starts from the current fold's fitted head and the original tail.
+    reset = model.variables if tail is None else tail.variables
+    variables = [*reset, *optimizer.variables]
     initial = [v.numpy().copy() for v in variables]
     n = len(y)
     with tf.device("/GPU:0"):
         labels = tf.constant(np.tile(y, 2), dtype=tf.int32)
-        areas = np.concatenate([masks, masks[:, :, ::-1]]).reshape(2*n, 49)
+        areas = np.concatenate([masks, masks[:, :, ::-1]]).reshape(2*n, grid*grid)
         distribution = tf.constant(areas / np.maximum(areas.sum(1, keepdims=True), 1e-8))
+
+    def forward(idx, training):
+        spatial = tf.gather(x, idx)
+        if tail is None:
+            pooled = tf.gather(p, idx)
+        else:
+            block = tf.reshape(spatial, [-1, grid, grid, x.shape[-1]])
+            pooled = tail(block, training=False)
+        return model([spatial, pooled], training=training)
 
     @tf.function(input_signature=[tf.TensorSpec([None], tf.int32), tf.TensorSpec([4], tf.float32)])
     def step(idx, weights):
         true = tf.gather(labels, idx)
         target = tf.gather(distribution, idx)
         with tf.GradientTape() as tape:
-            scores, att = model([tf.gather(x, idx), tf.gather(p, idx)], training=True)
+            scores, att = forward(idx, True)
             ce = tf.nn.sparse_softmax_cross_entropy_with_logits(labels=true, logits=scores)
             cls = tf.reduce_mean(ce * tf.gather(weights, true))
             # All-zero targets contribute no localization gradient.
             roi = -tf.reduce_sum(target * tf.math.log(tf.maximum(att, 1e-7)))
             roi /= tf.maximum(tf.reduce_sum(target), 1.)
             loss = cls + plan["mask_weight"] * roi
-        grads = tape.gradient(loss, model.trainable_variables)
-        optimizer.apply_gradients(zip(grads, model.trainable_variables))
+            scaled = optimizer.scale_loss(loss)
+        grads = tape.gradient(scaled, trainable)
+        optimizer.apply_gradients(zip(grads, trainable))
         return tf.stack([cls, roi])
 
     @tf.function(input_signature=[tf.TensorSpec([None], tf.int32)])
     def predict(idx):
-        scores, attention = model([tf.gather(x, idx), tf.gather(p, idx)], training=False)
-        other, mirrored = model([tf.gather(x, idx+n), tf.gather(p, idx+n)], training=False)
-        a = tf.reshape(attention, [-1, 7, 7])
-        b = tf.reverse(tf.reshape(mirrored, [-1, 7, 7]), [2])
+        scores, attention = forward(idx, False)
+        other, mirrored = forward(idx+n, False)
+        a = tf.reshape(attention, [-1, grid, grid])
+        b = tf.reverse(tf.reshape(mirrored, [-1, grid, grid]), [2])
         return (scores+other)/2, (a+b)/2
 
     def fit(train, valid, path):
@@ -118,7 +135,8 @@ def make_trainer(x, p, y, masks, plan):
         if not np.isfinite(history).all() or int(optimizer.iterations.numpy()) == 0:
             raise ValueError("Training failed")
         ids = valid.astype("int32")
-        batches = [predict(ids[i:i+128]) for i in range(0, len(ids), 128)]
+        batch = plan["batch"] if tail is not None else 128
+        batches = [predict(ids[i:i+batch]) for i in range(0, len(ids), batch)]
         logits, attention = [np.concatenate([t.numpy() for t in seq]) for seq in zip(*batches)]
         if not np.isfinite(logits).all():
             raise ValueError("Invalid predictions")
