@@ -1,0 +1,302 @@
+[
+  {
+    "name": "densenet121",
+    "excluded": [
+      0
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 2335,
+    "supervised": 1833,
+    "verified": 24,
+    "files": {
+      "0.npz": "0a8dcddd7cf871d77cd60cfc4d5fa6d98e4768157f7e3575d534161f5cbf4e87",
+      "0.weights.h5": "e35feccc74b9eddb53113e387d1f80fe3bfd105877ebcdb44d2ad5d6ac1b26b7"
+    },
+    "final_losses": [
+      0.05295602232217789,
+      1.261284351348877
+    ],
+    "correct": 534,
+    "count": 584
+  },
+  {
+    "name": "densenet121",
+    "excluded": [
+      1
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 2335,
+    "supervised": 1840,
+    "verified": 24,
+    "files": {
+      "1.npz": "7ad77dfe47eab98ea769d503ec20ddf0ec4c0eb15d92280e8a258bb63b4ac111",
+      "1.weights.h5": "9cc4435afb070e42c9bdc13e91b81a17e2e948b3ea4994f716fe814900a55717"
+    },
+    "final_losses": [
+      0.06108507513999939,
+      1.2814064025878906
+    ],
+    "correct": 543,
+    "count": 584
+  },
+  {
+    "name": "densenet121",
+    "excluded": [
+      2
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 2335,
+    "supervised": 1838,
+    "verified": 24,
+    "files": {
+      "2.npz": "27e1dde78d99373cbf20e187170930db007824138f9152adb0b6ab24d4abef1e",
+      "2.weights.h5": "08316be7b6400815c230ef526e8d2c4d3ad4a99c021d787eb7812b1486c58e54"
+    },
+    "final_losses": [
+      0.06316249072551727,
+      1.282524585723877
+    ],
+    "correct": 538,
+    "count": 584
+  },
+  {
+    "name": "densenet121",
+    "excluded": [
+      3
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 2335,
+    "supervised": 1835,
+    "verified": 24,
+    "files": {
+      "3.npz": "295197133f0e13df0699923e9f76da128b2472fe0da4afb0e83e96d8628f1d5f",
+      "3.weights.h5": "db5381e7cdd1c6d5539b51f713ab3fe3b20aba0d072337fdb74ab85ae8b6ff03"
+    },
+    "final_losses": [
+      0.06072847917675972,
+      1.2398016452789307
+    ],
+    "correct": 548,
+    "count": 584
+  },
+  {
+    "name": "densenet121",
+    "excluded": [
+      4
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 2336,
+    "supervised": 1834,
+    "verified": 24,
+    "files": {
+      "4.npz": "297e00e594eb20d2a1257b8c5c30fecce07bd3592ad96a02728728e48121d454",
+      "4.weights.h5": "483ea7d7e9436ee6bd97aa787e912182f06eb8b603093e327299d82acfcd2acd"
+    },
+    "final_losses": [
+      0.06120679900050163,
+      1.2474368810653687
+    ],
+    "correct": 538,
+    "count": 583
+  },
+  {
+    "name": "densenet121",
+    "excluded": [
+      0,
+      1
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 1751,
+    "supervised": 1378,
+    "verified": 0,
+    "files": {
+      "0-1.npz": "a81f906e7bdf1e652255b900baad2bbf5fc698ab993dbb26fd7035a73411e8ee"
+    },
+    "final_losses": [
+      0.05829530581831932,
+      1.2918344736099243
+    ],
+    "correct": 1074,
+    "count": 1168
+  },
+  {
+    "name": "densenet121",
+    "excluded": [
+      0,
+      2
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 1751,
+    "supervised": 1376,
+    "verified": 0,
+    "files": {
+      "0-2.npz": "1b594af4047b420afa30a1fd3cb475e8055db74c29bea63bab518b55a59d3f85"
+    },
+    "final_losses": [
+      0.06123889237642288,
+      1.2851835489273071
+    ],
+    "correct": 1056,
+    "count": 1168
+  },
+  {
+    "name": "densenet121",
+    "excluded": [
+      0,
+      3
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 1751,
+    "supervised": 1373,
+    "verified": 0,
+    "files": {
+      "0-3.npz": "9c1c878c5b72772c1a8ccf28730e042b98c5166c6636e27856d8f8836104ab2c"
+    },
+    "final_losses": [
+      0.05435498431324959,
+      1.2365405559539795
+    ],
+    "correct": 1069,
+    "count": 1168
+  },
+  {
+    "name": "densenet121",
+    "excluded": [
+      0,
+      4
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 1752,
+    "supervised": 1372,
+    "verified": 0,
+    "files": {
+      "0-4.npz": "0b07728fb919078bc45c333931f01ac82ffd286aa085244547a2e61cf03eb293"
+    },
+    "final_losses": [
+      0.05681634694337845,
+      1.2480405569076538
+    ],
+    "correct": 1060,
+    "count": 1167
+  },
+  {
+    "name": "densenet121",
+    "excluded": [
+      1,
+      2
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 1751,
+    "supervised": 1383,
+    "verified": 0,
+    "files": {
+      "1-2.npz": "66f1ba38bf9ce1aae9af8ae56fdd6e1ffb83854277e6dd75ea0789247a9861f6"
+    },
+    "final_losses": [
+      0.060772623866796494,
+      1.3035844564437866
+    ],
+    "correct": 1073,
+    "count": 1168
+  },
+  {
+    "name": "densenet121",
+    "excluded": [
+      1,
+      3
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 1751,
+    "supervised": 1380,
+    "verified": 0,
+    "files": {
+      "1-3.npz": "0ea24c73b1773909df24e43cc8dbd9de42f9103770975d87ed9bfeae5df14466"
+    },
+    "final_losses": [
+      0.05908149480819702,
+      1.2492800951004028
+    ],
+    "correct": 1079,
+    "count": 1168
+  },
+  {
+    "name": "densenet121",
+    "excluded": [
+      1,
+      4
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 1752,
+    "supervised": 1379,
+    "verified": 0,
+    "files": {
+      "1-4.npz": "baf8504cdbf36d6f98e91b0ba86dcaac247c05a3216f70737e2cb479a09d4093"
+    },
+    "final_losses": [
+      0.05296709015965462,
+      1.2613029479980469
+    ],
+    "correct": 1072,
+    "count": 1167
+  },
+  {
+    "name": "densenet121",
+    "excluded": [
+      2,
+      3
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 1751,
+    "supervised": 1378,
+    "verified": 0,
+    "files": {
+      "2-3.npz": "72799d73a9045fe46c471691c8d57719777d8fe8334e530fedab4e94989df306"
+    },
+    "final_losses": [
+      0.053275901824235916,
+      1.2566062211990356
+    ],
+    "correct": 1080,
+    "count": 1168
+  },
+  {
+    "name": "densenet121",
+    "excluded": [
+      2,
+      4
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 1752,
+    "supervised": 1377,
+    "verified": 0,
+    "files": {
+      "2-4.npz": "109301ae53d9d9a55aced8c1b2016244a778e0cba038db6cf298d25942a13e4e"
+    },
+    "final_losses": [
+      0.051107872277498245,
+      1.2616894245147705
+    ],
+    "correct": 1069,
+    "count": 1167
+  },
+  {
+    "name": "densenet121",
+    "excluded": [
+      3,
+      4
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 1752,
+    "supervised": 1374,
+    "verified": 0,
+    "files": {
+      "3-4.npz": "540272b9c1b5a36ba0f05cd6ccf9aa554f987a1a811093df025a672b75ae3eb8"
+    },
+    "final_losses": [
+      0.0563349612057209,
+      1.209046721458435
+    ],
+    "correct": 1081,
+    "count": 1167
+  }
+]

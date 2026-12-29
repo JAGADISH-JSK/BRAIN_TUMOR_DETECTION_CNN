@@ -1,0 +1,302 @@
+[
+  {
+    "name": "convnext_tiny",
+    "excluded": [
+      0
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 2335,
+    "supervised": 1833,
+    "verified": 24,
+    "files": {
+      "0.npz": "53d9bd8262dbc3b1cb0f34b2f5d97b1f176f2da0c0e0f68476fc80dbd156bf35",
+      "0.weights.h5": "233d309ffd55e543866b37e40db5b202182b5059aeffc88b7691b91da6fa306d"
+    },
+    "final_losses": [
+      0.017169848084449768,
+      1.1597001552581787
+    ],
+    "correct": 532,
+    "count": 584
+  },
+  {
+    "name": "convnext_tiny",
+    "excluded": [
+      1
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 2335,
+    "supervised": 1840,
+    "verified": 24,
+    "files": {
+      "1.npz": "aedc8a783c0bd2d5f96324dee911fc6b4aafaff3f2d1e926cfaf4096a2e68aed",
+      "1.weights.h5": "1530978dcd1d8930e8b9b908cab74791a2d6381bbf719f00cefd5ba9a0b7ee3b"
+    },
+    "final_losses": [
+      0.0140490448102355,
+      1.1802006959915161
+    ],
+    "correct": 551,
+    "count": 584
+  },
+  {
+    "name": "convnext_tiny",
+    "excluded": [
+      2
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 2335,
+    "supervised": 1838,
+    "verified": 24,
+    "files": {
+      "2.npz": "314f642db43bef9da6a405b092dacf41d6da4af8ff0be65240acafc594144be7",
+      "2.weights.h5": "65780e3b0e7f93bb2bfd1378e2f0573c2fc35897f787b57e29fb3c1d2a397211"
+    },
+    "final_losses": [
+      0.01676451601088047,
+      1.1731994152069092
+    ],
+    "correct": 535,
+    "count": 584
+  },
+  {
+    "name": "convnext_tiny",
+    "excluded": [
+      3
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 2335,
+    "supervised": 1835,
+    "verified": 24,
+    "files": {
+      "3.npz": "d9f129dd098795f7d9e5e24beb349cc1ed3d0aa9889c4f5833cbe83f7550e44a",
+      "3.weights.h5": "2572ae91403f64196a675e6093afd5a48fe6638cff77b865e379098f0d831e80"
+    },
+    "final_losses": [
+      0.013954771682620049,
+      1.1461259126663208
+    ],
+    "correct": 541,
+    "count": 584
+  },
+  {
+    "name": "convnext_tiny",
+    "excluded": [
+      4
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 2336,
+    "supervised": 1834,
+    "verified": 24,
+    "files": {
+      "4.npz": "ec49de26054a9ccbac78f6f9469e0893e9b2a19950677663d557b20b25ab342d",
+      "4.weights.h5": "c02d8a7ce66b6b649ef5c3b554886f9cde63a645a1f20e1e5a91d88ad699119c"
+    },
+    "final_losses": [
+      0.016788814216852188,
+      1.1516942977905273
+    ],
+    "correct": 538,
+    "count": 583
+  },
+  {
+    "name": "convnext_tiny",
+    "excluded": [
+      0,
+      1
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 1751,
+    "supervised": 1378,
+    "verified": 0,
+    "files": {
+      "0-1.npz": "d21e7140bdfbefbed86fa87a5b4ebc9c1f7b93dd1a126d6c92059aea15a277a3"
+    },
+    "final_losses": [
+      0.015662455931305885,
+      1.1669501066207886
+    ],
+    "correct": 1086,
+    "count": 1168
+  },
+  {
+    "name": "convnext_tiny",
+    "excluded": [
+      0,
+      2
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 1751,
+    "supervised": 1376,
+    "verified": 0,
+    "files": {
+      "0-2.npz": "08add7a1251c70a806a96b3556437f2791c2d0f20deeedf1b525ca8607836cf8"
+    },
+    "final_losses": [
+      0.016834469512104988,
+      1.172810435295105
+    ],
+    "correct": 1055,
+    "count": 1168
+  },
+  {
+    "name": "convnext_tiny",
+    "excluded": [
+      0,
+      3
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 1751,
+    "supervised": 1373,
+    "verified": 0,
+    "files": {
+      "0-3.npz": "a46af24626376702dc06fe3da83e28e53afe8befcf86b1176cc9d238a5e32bd9"
+    },
+    "final_losses": [
+      0.01403583399951458,
+      1.1296508312225342
+    ],
+    "correct": 1073,
+    "count": 1168
+  },
+  {
+    "name": "convnext_tiny",
+    "excluded": [
+      0,
+      4
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 1752,
+    "supervised": 1372,
+    "verified": 0,
+    "files": {
+      "0-4.npz": "e064499113f5ed6377026794603ae1fc38ff5be28590c44545775961afa635b8"
+    },
+    "final_losses": [
+      0.016958320513367653,
+      1.1431297063827515
+    ],
+    "correct": 1059,
+    "count": 1167
+  },
+  {
+    "name": "convnext_tiny",
+    "excluded": [
+      1,
+      2
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 1751,
+    "supervised": 1383,
+    "verified": 0,
+    "files": {
+      "1-2.npz": "8a6785789320cc06c5114b2916349c6100271545045c7e66041210ec2152904e"
+    },
+    "final_losses": [
+      0.01526029221713543,
+      1.194538950920105
+    ],
+    "correct": 1085,
+    "count": 1168
+  },
+  {
+    "name": "convnext_tiny",
+    "excluded": [
+      1,
+      3
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 1751,
+    "supervised": 1380,
+    "verified": 0,
+    "files": {
+      "1-3.npz": "4ae93aacb8a7e11cd14718306d663974a6255b44503cd3c0b9eb3d7fa1bf08ea"
+    },
+    "final_losses": [
+      0.016358131542801857,
+      1.1495723724365234
+    ],
+    "correct": 1090,
+    "count": 1168
+  },
+  {
+    "name": "convnext_tiny",
+    "excluded": [
+      1,
+      4
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 1752,
+    "supervised": 1379,
+    "verified": 0,
+    "files": {
+      "1-4.npz": "cd53867b6065e4712e35e92b40dd6ae438ac0830fdc62e9f2a1c81e435d71f54"
+    },
+    "final_losses": [
+      0.014656956307590008,
+      1.1617289781570435
+    ],
+    "correct": 1080,
+    "count": 1167
+  },
+  {
+    "name": "convnext_tiny",
+    "excluded": [
+      2,
+      3
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 1751,
+    "supervised": 1378,
+    "verified": 0,
+    "files": {
+      "2-3.npz": "6b635c7786444ac971ac40113a1ea441613e21325bda5d22937bb56aca871219"
+    },
+    "final_losses": [
+      0.014958521351218224,
+      1.1462033987045288
+    ],
+    "correct": 1085,
+    "count": 1168
+  },
+  {
+    "name": "convnext_tiny",
+    "excluded": [
+      2,
+      4
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 1752,
+    "supervised": 1377,
+    "verified": 0,
+    "files": {
+      "2-4.npz": "7a19e933f8e97acc0070a8e7cc9df3454d23f4e0193966ddd6e0e64b7b25139c"
+    },
+    "final_losses": [
+      0.016534583643078804,
+      1.1559404134750366
+    ],
+    "correct": 1074,
+    "count": 1167
+  },
+  {
+    "name": "convnext_tiny",
+    "excluded": [
+      3,
+      4
+    ],
+    "recipe": "fc739107deb9dfb425d1c9906013740e897c207564d410308f3388d9de2f10c9",
+    "trained": 1752,
+    "supervised": 1374,
+    "verified": 0,
+    "files": {
+      "3-4.npz": "0a17ff3dba581516c726cc7bbab8ce7222c3470d700f47d8b06a45ed3bb0da3a"
+    },
+    "final_losses": [
+      0.017161626368761063,
+      1.1119651794433594
+    ],
+    "correct": 1080,
+    "count": 1167
+  }
+]

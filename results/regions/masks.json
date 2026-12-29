@@ -1,0 +1,29 @@
+{
+  "manifest": "163246efc56c58edd9a30b52e23c413dac3ab9bb744a3c626b45b67e64e408dd",
+  "sha256": "bdd59e6f00842ef24692ff5740ee870676ba6e32fd25cafcabddd78d5e733a95",
+  "grid": 7,
+  "min_correlation": 0.98,
+  "min_gap": 0.01,
+  "masks": 2295,
+  "without_mask": 624,
+  "rejected": {
+    "weak_or_ambiguous": 5
+  },
+  "orientations": {
+    "0": 657,
+    "4": 1638
+  },
+  "fold_counts": [
+    462,
+    455,
+    457,
+    460,
+    461
+  ],
+  "by_label": {
+    "meningioma": 546,
+    "glioma": 1081,
+    "pituitary": 668
+  },
+  "median_correlation": 0.9998207092285156
+}

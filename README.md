@@ -4,6 +4,12 @@ A local research workspace for exploring four-class brain MRI slice classifiers.
 
 **Research and education only.** An arbitrary image can receive a confident prediction. The model cannot diagnose a tumor, rule one out or establish its boundaries. Results are per image. Patient-level independence has not been verified.
 
+## Phase 7 · Tumor-region supervision and ensemble weights
+
+The three region-focused models reached **93.97% grouped validation accuracy** with equal weights (2,743 of 2,919). The previous ensemble scored 90.72%. Learning weights inside each training split gave 93.87%, with 14 tumor slices labeled no tumor compared with 16 for equal weights. The planned blend of the previous and learned ensembles reached 92.29%.
+
+We matched 2,295 training annotations across the development folds. Inference requires only an image. The 95% target remains unmet. Neither reserved test set was evaluated, and the dashboard still serves its earlier model. See the [experiment and limitations](docs/REGIONS.md), [comparison chart](results/regions/comparison.png) and [full report](results/regions/report.json).
+
 ## Phase 7 · Medical pretraining and preprocessing
 
 Adding a [RadImageNet](https://github.com/BMEII-AI/RadImageNet) DenseNet121 to the Phase 5 ensemble reached **90.72% grouped validation accuracy** (2,648 of 2,919 slices). The gain of four correct predictions is uncertain. Tumor slices classified as no tumor rose from 19 to 21. Phase 5 remains the research reference. The dashboard and both reserved test sets are unchanged.

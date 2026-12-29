@@ -6,4 +6,5 @@ scikit-learn>=1.4
 threadpoolctl
 pillow>=10
 opencv-python>=4.10,<6
+h5py>=3.10
 flask>=3

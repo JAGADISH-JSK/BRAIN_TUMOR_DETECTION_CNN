@@ -1,0 +1,102 @@
+[
+  {
+    "name": "dense_without_masks",
+    "excluded": [
+      0
+    ],
+    "recipe": "2226b12efdca3d6bef809c7a031d99c17b9c9414b7452e39b8e1552e13b815bf",
+    "trained": 2335,
+    "supervised": 0,
+    "verified": 24,
+    "files": {
+      "0.npz": "9d3c10cf353095380565e2dddddcf87aed14203e71b0d5a998630dee67fadc1b",
+      "0.weights.h5": "621dff4b2b6d97fe50d11bc74647724227ac991e1c999e2820a791b887fc91a3"
+    },
+    "final_losses": [
+      0.03929537534713745,
+      0.0
+    ],
+    "correct": 520,
+    "count": 584
+  },
+  {
+    "name": "dense_without_masks",
+    "excluded": [
+      1
+    ],
+    "recipe": "2226b12efdca3d6bef809c7a031d99c17b9c9414b7452e39b8e1552e13b815bf",
+    "trained": 2335,
+    "supervised": 0,
+    "verified": 24,
+    "files": {
+      "1.npz": "651632d018dafbe2ca215c1fa057ca8584eb460a3da48690b2331759e9a911a1",
+      "1.weights.h5": "06af5a559dca6943b36adc1beacda9b4b984e11a081465769332865dc9e4143d"
+    },
+    "final_losses": [
+      0.04541271924972534,
+      0.0
+    ],
+    "correct": 533,
+    "count": 584
+  },
+  {
+    "name": "dense_without_masks",
+    "excluded": [
+      2
+    ],
+    "recipe": "2226b12efdca3d6bef809c7a031d99c17b9c9414b7452e39b8e1552e13b815bf",
+    "trained": 2335,
+    "supervised": 0,
+    "verified": 24,
+    "files": {
+      "2.npz": "c51b108b9471a3f58369e8e934f53f4d0489ab40c32f62eae1722db5f76085a9",
+      "2.weights.h5": "5efc165539cf1d9544a085aea6638806d414e6a2366cf048510b706da9dd07fc"
+    },
+    "final_losses": [
+      0.04357169196009636,
+      0.0
+    ],
+    "correct": 533,
+    "count": 584
+  },
+  {
+    "name": "dense_without_masks",
+    "excluded": [
+      3
+    ],
+    "recipe": "2226b12efdca3d6bef809c7a031d99c17b9c9414b7452e39b8e1552e13b815bf",
+    "trained": 2335,
+    "supervised": 0,
+    "verified": 24,
+    "files": {
+      "3.npz": "3953bad2a4e577433988bb2921768599992d5622f948103b0db5ba454ee83624",
+      "3.weights.h5": "01602eed82f7fae36e4f33b27581e20bf4b45ed3b3f433cc0721195531a7ab8b"
+    },
+    "final_losses": [
+      0.04139570891857147,
+      0.0
+    ],
+    "correct": 542,
+    "count": 584
+  },
+  {
+    "name": "dense_without_masks",
+    "excluded": [
+      4
+    ],
+    "recipe": "2226b12efdca3d6bef809c7a031d99c17b9c9414b7452e39b8e1552e13b815bf",
+    "trained": 2336,
+    "supervised": 0,
+    "verified": 24,
+    "files": {
+      "4.npz": "42adfc0a43dc930ff16678ccf5235604ae3e2d480d7324fab887a113bf2c45bd",
+      "4.weights.h5": "9190d7cc46a4dc743d9d5e807abcd1bd4dd2828f9898d1b3d7ffb07cc8291a0e"
+    },
+    "final_losses": [
+      0.038615573197603226,
+      0.0
+    ],
+    "correct": 530,
+    "count": 583
+  }
+]
